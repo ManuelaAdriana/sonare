@@ -272,7 +272,8 @@ body{padding:12px 9px 40px}
 const JSONBIN_ID  = '6b12f06c9ae09061bb97e6aa';
 const JSONBIN_KEY = '$2a$10$wCnJCM/zM7DqDb8hP4RiHuU4z7xSaxqM0gYU6LmDCU2YM4ZymYHbu';
 const JSONBIN_URL = 'https://' + 'api.jsonbin.io' + '/v3/b/' + JSONBIN_ID;
-
+const $ = id => document.getElementById(id);
+let gravandoNoBanco = false;
 async function unlockSite(event){
     if (event) event.preventDefault();
     const password = $('lockPassword').value.trim();
@@ -371,7 +372,7 @@ let activeTable=null;
 let currentFilter='all';
 let activeView='planta';
 
-const $=id=>document.getElementById(id);
+
 
 function norm(s){
 return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
