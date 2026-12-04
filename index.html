@@ -366,42 +366,43 @@ return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase
 }
 
 function aplicarDadosSalvos(saved){
-    guests = [];
-    arrivalLog = [];
-    let cursor = 0;
-
-    GUEST_GROUPS.forEach(group => {
-        group.names.forEach(name => {
-            guests.push({
-                id: cursor++,
-                name: name,
-                table: group.table,
-                category: group.category,
-                group: group.name,
-                party: 1,
-                arrived: 0
+    if (saved && Array.isArray(saved.guests) && saved.guests.length > 0) {
+        guests = saved.guests.map((g, idx) => ({
+            id: g.id ?? idx,
+            name: String(g.name || ''),
+            table: Number(g.table) || 1,
+            category: g.category || 'Convidado',
+            group: g.group || 'Geral',
+            party: Math.max(1, Number(g.party) || 1),
+            arrived: Math.min(Math.max(1, Number(g.party) || 1), Math.max(0, Number(g.arrived) || 0))
+        }));
+        arrivalLog = Array.isArray(saved.log) ? saved.log : [];
+    } else {
+        guests = [];
+        arrivalLog = [];
+        let cursor = 0;
+        GUEST_GROUPS.forEach(group => {
+            group.names.forEach(name => {
+                guests.push({
+                    id: cursor++,
+                    name: name,
+                    table: group.table,
+                    category: group.category,
+                    group: group.name,
+                    party: 1,
+                    arrived: 0
+                });
             });
         });
+    }
+
+    TABLES_CONFIG.forEach(t => {
+        let total = guests.filter(g => g.table === t.number).reduce((s, g) => s + g.party, 0);
+        if (total > t.capacity) t.capacity = total;
     });
 }
-function aplicarDadosSalvos(saved){
-    guests = [];
-    arrivalLog = [];
-    let cursor = 0;
 
-    GUEST_GROUPS.forEach(group => {
-        group.names.forEach(name => {
-            guests.push({
-                id: cursor++,
-                name: name,
-                table: group.table,
-                category: group.category,
-                group: group.name,
-                party: 1,
-                arrived: 0
-            });
-        });
-    });
+
 
     TABLES_CONFIG.forEach(t => {
         let total = guests.filter(g => g.table === t.number).length;
@@ -588,22 +589,23 @@ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'
 }
 
 function guestCard(g){
-let arrived=g.arrived>=g.party;
-return `
-<article class="guest-card ${arrived?'arrived':''}">
-<div class="avatar">${g.name.trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}</div>
-<div class="guest-info">
-<b>${esc(g.name)}</b>
-<small>${esc(g.category||'Convidado')} · ${g.party} ${g.party===1?'pessoa':'pessoas'} ${g.arrived<g.party?` · falta ${g.party-g.arrived}`:''}</small>
-<span class="mesa-tag">Mesa ${String(g.table).padStart(2,'0')}</span>
-<div class="guest-actions">
-${g.party>1?`<div class="counter"><button onclick="changeArrived(${g.id},-1)">−</button><b>${g.arrived}/${g.party}</b><button onclick="changeArrived(${g.id},1)">+</button></div>`:''}
-<button class="btn ${arrived?'green':'gold'}" onclick="markGuest(${g.id})">${arrived?'✓ Chegou':'Chegou'}</button>
-<button class="btn dark" onclick="openTable(${g.table})">Mesa</button>
-<button class="btn route" onclick="showRoute(${g.table},${g.id})">↗ Ver caminho</button>
-</div>
-</div>
-</article>`;
+    let arrived = g.arrived >= g.party;
+    return `
+    <article class="guest-card ${arrived?'arrived':''}">
+        <div class="avatar">${g.name.trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}</div>
+        <div class="guest-info">
+            <b>${esc(g.name)}</b>
+            <small>${esc(g.category||'Convidado')} · ${g.party} ${g.party===1?'pessoa':'pessoas'} ${g.arrived<g.party?` · falta ${g.party-g.arrived}`:''}</small>
+            <span class="mesa-tag">Mesa ${String(g.table).padStart(2,'0')}</span>
+            <div class="guest-actions">
+                ${g.party>1?`<div class="counter"><button onclick="changeArrived(${g.id},-1)">−</button><b>${g.arrived}/${g.party}</b><button onclick="changeArrived(${g.id},1)">+</button></div>`:''}
+                <button class="btn ${arrived?'green':'gold'}" onclick="markGuest(${g.id})">${arrived?'✓ Chegou':'Chegou'}</button>
+                <button class="btn dark" onclick="openTable(${g.table})">Mesa</button>
+                <button class="btn dark" onclick="changeGuestTable(${g.id})" title="Mudar de mesa">⇄ Mudar</button>
+                <button class="btn route" onclick="showRoute(${g.table},${g.id})">↗ Ver caminho</button>
+            </div>
+        </div>
+    </article>`;
 }
 
 function showRoute(tableNumber,guestId){
@@ -620,11 +622,76 @@ setTimeout(()=>{$('view-planta').scrollIntoView({behavior:'smooth',block:'start'
 }
 
 function renderGuests(){
-let q=norm($('search').value);
-let list=guests.filter(g=>norm(g.name+' mesa '+g.table+' '+g.category+' '+g.group).includes(q));
-$('guestResults').textContent=list.length+' resultados';
-$('guestList').innerHTML=list.map(guestCard).join('')||'<div class="empty">Nenhum convidado encontrado.</div>';
+    let q = norm($('search').value);
+    let list = guests.filter(g => norm(g.name+' mesa '+g.table+' '+g.category+' '+g.group).includes(q));
+    $('guestResults').innerHTML = `${list.length} resultados · <button class="btn gold" style="padding:4px 10px;font-size:12px;margin-left:8px" onclick="addNewGuest()">+ Novo Convidado</button>`;
+    $('guestList').innerHTML = list.map(guestCard).join('') || '<div class="empty">Nenhum convidado encontrado.</div>';
 }
+
+// Adicionar um novo convidado diretamente pela tela
+function addNewGuest(){
+    const nome = prompt('Nome do novo convidado:');
+    if (!nome || !nome.trim()) return;
+
+    const mesaStr = prompt('Número da Mesa (ex: 1 a 22):', '1');
+    const mesaNum = parseInt(mesaStr);
+    if (!mesaNum || isNaN(mesaNum)) {
+        alert('Número de mesa inválido.');
+        return;
+    }
+
+    const pessoasStr = prompt('Quantas pessoas neste convite?', '1');
+    const pessoas = Math.max(1, parseInt(pessoasStr) || 1);
+
+    // Se a mesa ainda não existir na configuração, cria automaticamente
+    let mesaObj = TABLES_CONFIG.find(t => t.number === mesaNum);
+    if (!mesaObj) {
+        mesaObj = { number: mesaNum, capacity: pessoas, priority: false, label: 'Mesa Extra' };
+        TABLES_CONFIG.push(mesaObj);
+    }
+
+    const novoId = guests.length > 0 ? Math.max(...guests.map(g => g.id)) + 1 : 0;
+    guests.push({
+        id: novoId,
+        name: nome.trim(),
+        table: mesaNum,
+        category: mesaObj.label || 'Convidado Extra',
+        group: 'Extra',
+        party: pessoas,
+        arrived: 0
+    });
+
+    refresh(); // Grava no JSONBin e atualiza todos os telemóveis
+    alert(`${nome.trim()} foi adicionado à Mesa ${String(mesaNum).padStart(2,'0')}!`);
+}
+
+// Mudar um convidado existente para outra mesa
+function changeGuestTable(id){
+    const g = guests.find(x => x.id === id);
+    if (!g) return;
+
+    const novaMesaStr = prompt(`Mover "${g.name}" (atualmente na Mesa ${g.table}) para qual número de mesa?`, g.table);
+    if (novaMesaStr === null) return;
+
+    const novaMesa = parseInt(novaMesaStr);
+    if (!novaMesa || isNaN(novaMesa)) {
+        alert('Número de mesa inválido.');
+        return;
+    }
+
+    let mesaObj = TABLES_CONFIG.find(t => t.number === novaMesa);
+    if (!mesaObj) {
+        mesaObj = { number: novaMesa, capacity: 8, priority: false, label: 'Mesa Extra' };
+        TABLES_CONFIG.push(mesaObj);
+    }
+
+    g.table = novaMesa;
+    g.category = mesaObj.label || g.category;
+
+    refresh(); // Grava a mudança na nuvem
+    alert(`${g.name} foi transferido para a Mesa ${String(novaMesa).padStart(2,'0')}!`);
+}
+
 
 function logArrival(g,delta){
 arrivalLog.unshift({name:g.name,table:g.table,delta,time:new Date().toISOString()});
