@@ -588,25 +588,23 @@ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'
 }
 
 function guestCard(g){
-    let arrived = g.arrived >= g.party;
-    return `
-    <article class="guest-card ${arrived?'arrived':''}">
-        <div class="avatar">${g.name.trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}</div>
-        <div class="guest-info">
-            <b>${esc(g.name)}</b>
-            <small>${esc(g.category||'Convidado')} · ${g.party} ${g.party===1?'pessoa':'pessoas'} ${g.arrived<g.party?` · falta ${g.party-g.arrived}`:''}</small>
-            <span class="mesa-tag">Mesa ${String(g.table).padStart(2,'0')}</span>
-            <div class="guest-actions">
-                ${g.party>1?`<div class="counter"><button onclick="changeArrived(${g.id},-1)">−</button><b>${g.arrived}/${g.party}</b><button onclick="changeArrived(${g.id},1)">+</button></div>`:''}
-                <button class="btn ${arrived?'green':'gold'}" onclick="markGuest(${g.id})">${arrived?'✓ Chegou':'Chegou'}</button>
-                <button class="btn dark" onclick="openTable(${g.table})">Mesa</button>
-                <button class="btn dark" onclick="changeGuestTable(${g.id})" title="Mudar de mesa">⇄ Mudar</button>
-                <button class="btn route" onclick="showRoute(${g.table},${g.id})">↗ Ver caminho</button>
-            </div>
-        </div>
-    </article>`;
+let arrived=g.arrived>=g.party;
+return `
+<article class="guest-card ${arrived?'arrived':''}">
+<div class="avatar">${g.name.trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}</div>
+<div class="guest-info">
+<b>${esc(g.name)}</b>
+<small>${esc(g.category||'Convidado')} · ${g.party} ${g.party===1?'pessoa':'pessoas'} ${g.arrived<g.party?` · falta ${g.party-g.arrived}`:''}</small>
+<span class="mesa-tag">Mesa ${String(g.table).padStart(2,'0')}</span>
+<div class="guest-actions">
+${g.party>1?`<div class="counter"><button onclick="changeArrived(${g.id},-1)">−</button><b>${g.arrived}/${g.party}</b><button onclick="changeArrived(${g.id},1)">+</button></div>`:''}
+<button class="btn ${arrived?'green':'gold'}" onclick="markGuest(${g.id})">${arrived?'✓ Chegou':'Chegou'}</button>
+<button class="btn dark" onclick="openTable(${g.table})">Mesa</button>
+<button class="btn route" onclick="showRoute(${g.table},${g.id})">↗ Ver caminho</button>
+</div>
+</div>
+</article>`;
 }
-
 
 function showRoute(tableNumber,guestId){
 let pin=document.getElementById('mesa'+tableNumber);
