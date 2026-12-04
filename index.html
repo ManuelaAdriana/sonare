@@ -268,17 +268,17 @@ body{padding:12px 9px 40px}
 
 <script>
 
-// 1. COLE AQUI OS DOIS CÓDIGOS DO JSONBIN:
+<script>
 const JSONBIN_ID  = '6b12f06c9ae09061bb97e6aa';
 const JSONBIN_KEY = '$2a$10$wCnJCM/zM7DqDb8hP4RiHuU4z7xSaxqM0gYU6LmDCU2YM4ZymYHbu';
 const JSONBIN_URL = 'https://' + 'api.jsonbin.io' + '/v3/b/' + JSONBIN_ID;
+
 const $ = id => document.getElementById(id);
 let gravandoNoBanco = false;
+
 async function unlockSite(event){
     if (event) event.preventDefault();
     const password = $('lockPassword').value.trim();
-    const btn = event ? event.target.querySelector('button') : null;
-    if (btn) btn.textContent = 'A verificar...';
 
     try {
         const res = await fetch(JSONBIN_URL + '/latest', {
@@ -286,7 +286,6 @@ async function unlockSite(event){
             cache: 'no-store'
         });
         if (!res.ok) throw new Error('Erro HTTP ' + res.status);
-        
         const json = await res.json();
         const senhaCorreta = json.record?.senha_sistema || 'ACJ2026';
 
@@ -300,20 +299,15 @@ async function unlockSite(event){
             $('lockPassword').focus();
         }
     } catch (erro) {
-        console.warn('Falha ao validar na nuvem, a usar validação de segurança:', erro);
-        // Plano B: se o JSONBin demorar ou a chave falhar, aceita ACJ2026 para não bloquear o evento
         if (password === 'ACJ2026') {
             sessionStorage.setItem('sonare_unlocked', 'true');
             $('lockScreen').style.display = 'none';
             $('lockError').textContent = '';
         } else {
-            $('lockError').textContent = 'Senha incorreta ou falha de rede.';
+            $('lockError').textContent = 'Senha incorreta ou sem ligação à internet.';
         }
-    } finally {
-        if (btn) btn.textContent = 'ENTRAR NO SISTEMA →';
     }
-
-
+}
 
 const TABLES_CONFIG = [
 {number:1,capacity:8,priority:true,label:"Avós da noiva"},
@@ -372,10 +366,8 @@ let activeTable=null;
 let currentFilter='all';
 let activeView='planta';
 
-
-
 function norm(s){
-return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+    return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 }
 
 function aplicarDadosSalvos(saved){
@@ -415,29 +407,6 @@ function aplicarDadosSalvos(saved){
     });
 }
 
-
-
-    TABLES_CONFIG.forEach(t => {
-        let total = guests.filter(g => g.table === t.number).length;
-        if (total > t.capacity) t.capacity = total;
-    });
-
-    if (saved && Array.isArray(saved.guests)) {
-        let previousByName = new Map();
-        saved.guests.forEach(g => {
-            if (g && typeof g.name === "string") previousByName.set(norm(g.name), g);
-        });
-        guests.forEach(g => {
-            let old = previousByName.get(norm(g.name));
-            if (old) {
-                g.party = Math.max(1, Number(old.party) || 1);
-                g.arrived = Math.min(g.party, Math.max(0, Number(old.arrived) || 0));
-            }
-        });
-        arrivalLog = Array.isArray(saved.log) ? saved.log : [];
-    }
-}
-
 function initData(){
     let localSaved = null;
     try { localSaved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) {}
@@ -448,7 +417,7 @@ function initData(){
 async function sincronizarComNuvem(){
     if (gravandoNoBanco) return;
     try {
-        const res = await fetch(`${JSONBIN_URL}/latest`, {
+        const res = await fetch(JSONBIN_URL + '/latest', {
             headers: { 'X-Master-Key': JSONBIN_KEY },
             cache: 'no-store'
         });
@@ -476,6 +445,7 @@ async function sincronizarComNuvem(){
         console.warn('A aguardar ligação à nuvem...', e);
     }
 }
+
 
 function save(){
     const payloadObj = {
@@ -598,7 +568,13 @@ $('tablesGrid').innerHTML=html||'<div class="empty">Nenhuma mesa encontrada.</di
 }
 
 function esc(s){
-return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    return String(s).replace(/[&<>"']/g, c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[c]));
 }
 
 function guestCard(g){
@@ -614,7 +590,7 @@ function guestCard(g){
                 ${g.party>1?`<div class="counter"><button onclick="changeArrived(${g.id},-1)">−</button><b>${g.arrived}/${g.party}</b><button onclick="changeArrived(${g.id},1)">+</button></div>`:''}
                 <button class="btn ${arrived?'green':'gold'}" onclick="markGuest(${g.id})">${arrived?'✓ Chegou':'Chegou'}</button>
                 <button class="btn dark" onclick="openTable(${g.table})">Mesa</button>
-                <button class="btn dark" onclick="changeGuestTable(${g.id})" title="Mudar de mesa">⇄ Mudar</button>
+                <button class="btn dark" onclick="changeGuestTable(${g.id})">⇄ Mudar</button>
                 <button class="btn route" onclick="showRoute(${g.table},${g.id})">↗ Ver caminho</button>
             </div>
         </div>
@@ -622,16 +598,16 @@ function guestCard(g){
 }
 
 function showRoute(tableNumber,guestId){
-let pin=document.getElementById('mesa'+tableNumber);
-if(!pin){alert('A localização desta mesa não está marcada no mapa.');return;}
-setView('planta');
-document.querySelectorAll('.pin').forEach(p=>p.classList.remove('route-target'));
-pin.classList.add('route-target');
-let guest=guests.find(g=>g.id===guestId);
-let notice=$('routeNotice');
-notice.textContent=`LOCALIZAÇÃO: ${guest?guest.name+' — ':''}Mesa ${String(tableNumber).padStart(2,'0')}. A mesa está destacada no mapa.`;
-notice.classList.add('visible');
-setTimeout(()=>{$('view-planta').scrollIntoView({behavior:'smooth',block:'start'});},80);
+    let pin=document.getElementById('mesa'+tableNumber);
+    if(!pin){alert('A localização desta mesa não está marcada no mapa.');return;}
+    setView('planta');
+    document.querySelectorAll('.pin').forEach(p=>p.classList.remove('route-target'));
+    pin.classList.add('route-target');
+    let guest=guests.find(g=>g.id===guestId);
+    let notice=$('routeNotice');
+    notice.textContent=`LOCALIZAÇÃO: ${guest?guest.name+' — ':''}Mesa ${String(tableNumber).padStart(2,'0')}. A mesa está destacada no mapa.`;
+    notice.classList.add('visible');
+    setTimeout(()=>{$('view-planta').scrollIntoView({behavior:'smooth',block:'start'});},80);
 }
 
 function renderGuests(){
@@ -641,7 +617,6 @@ function renderGuests(){
     $('guestList').innerHTML = list.map(guestCard).join('') || '<div class="empty">Nenhum convidado encontrado.</div>';
 }
 
-// Adicionar um novo convidado diretamente pela tela
 function addNewGuest(){
     const nome = prompt('Nome do novo convidado:');
     if (!nome || !nome.trim()) return;
@@ -656,7 +631,6 @@ function addNewGuest(){
     const pessoasStr = prompt('Quantas pessoas neste convite?', '1');
     const pessoas = Math.max(1, parseInt(pessoasStr) || 1);
 
-    // Se a mesa ainda não existir na configuração, cria automaticamente
     let mesaObj = TABLES_CONFIG.find(t => t.number === mesaNum);
     if (!mesaObj) {
         mesaObj = { number: mesaNum, capacity: pessoas, priority: false, label: 'Mesa Extra' };
@@ -674,11 +648,10 @@ function addNewGuest(){
         arrived: 0
     });
 
-    refresh(); // Grava no JSONBin e atualiza todos os telemóveis
+    refresh();
     alert(`${nome.trim()} foi adicionado à Mesa ${String(mesaNum).padStart(2,'0')}!`);
 }
 
-// Mudar um convidado existente para outra mesa
 function changeGuestTable(id){
     const g = guests.find(x => x.id === id);
     if (!g) return;
@@ -701,9 +674,10 @@ function changeGuestTable(id){
     g.table = novaMesa;
     g.category = mesaObj.label || g.category;
 
-    refresh(); // Grava a mudança na nuvem
+    refresh();
     alert(`${g.name} foi transferido para a Mesa ${String(novaMesa).padStart(2,'0')}!`);
 }
+
 
 
 function logArrival(g,delta){
