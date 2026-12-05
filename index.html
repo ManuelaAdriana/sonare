@@ -520,11 +520,28 @@ pin.title = 'Mesa ' + n + (table?.priority ? ' — MESA PRIORITÁRIA' : '') + ':
 });
 }
 function tableCard(t){
-let s = tableStats(t.number);
-let pct = s.party ? Math.round(s.arrived / s.party * 100) : 0;
-let complete = s.arrived === s.party;
-return  <article class="table-card ${t.priority?'priority':''}"> <div class="table-head"> <strong>Mesa ${String(t.number).padStart(2,'0')}</strong> <span class="pill ${complete?'done':''}">${complete?'COMPLETA':'A ENCHER'}</span> </div> ${t.priority?'<div class="priority-label">★ MESA PRIORITÁRIA</div>':''} <div style="font-size:12px;color:var(--muted);margin-top:8px">${t.label}</div> <div class="occupancy">${s.arrived}<small> / ${s.party}</small></div> <div class="bar"><i style="width:${pct}%"></i></div> <div class="dots">${Array.from({length:Math.min(s.party,24)},(_,i)=>).join('')}</div> <div class="table-foot"> <span>Faltam <b style="color:var(--gold)">${s.party-s.arrived}</b></span> <span>${Math.max(t.capacity,s.party)} lugares</span> </div> <button class="btn dark" style="width:100%;margin-top:13px" onclick="openTable(${t.number})">Gerir mesa →</button> </article>;
+    let s = tableStats(t.number);
+    let pct = s.party ? Math.round(s.arrived / s.party * 100) : 0;
+    let complete = s.arrived === s.party;
+    return `
+    <article class="table-card ${t.priority?'priority':''}">
+        <div class="table-head">
+            <strong>Mesa ${String(t.number).padStart(2,'0')}</strong>
+            <span class="pill ${complete?'done':''}">${complete?'COMPLETA':'A ENCHER'}</span>
+        </div>
+        ${t.priority?'<div class="priority-label">★ MESA PRIORITÁRIA</div>':''}
+        <div style="font-size:12px;color:var(--muted);margin-top:8px">${t.label}</div>
+        <div class="occupancy">${s.arrived}<small> / ${s.party}</small></div>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        <div class="dots">${Array.from({length:Math.min(s.party,24)},(_,i)=>`<i class="dot ${i<s.arrived?'on':''}"></i>`).join('')}</div>
+        <div class="table-foot">
+            <span>Faltam <b style="color:var(--gold)">${s.party-s.arrived}</b></span>
+            <span>${Math.max(t.capacity,s.party)} lugares</span>
+        </div>
+        <button class="btn dark" style="width:100%;margin-top:13px" onclick="openTable(${t.number})">Gerir mesa →</button>
+    </article>`;
 }
+
 function renderTables(){
 let query = norm($('tableSearch').value);
 let html = [...TABLES_CONFIG]
