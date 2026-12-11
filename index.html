@@ -135,6 +135,25 @@ body{padding:12px 9px 40px}
 .modal-metrics{grid-template-columns:repeat(2,1fr)}
 .brand h1{font-size:19px}
 }
+    .map-wrapper { position: relative; overflow: hidden; }
+.map-image { display: block; width: 100%; height: auto; pointer-events: none; }
+.map-wrapper .pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 30 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    min-width: 34px;
+    min-height: 26px;
+    background: rgba(230, 189, 115, 0.12);
+    border: 1px dashed rgba(230, 189, 115, 0.45);
+    border-radius: 6px;
+}
+.map-wrapper .pin.vertical { min-width: 24px; min-height: 44px; }
+.map-wrapper .pin:hover, .map-wrapper .pin:active { background: rgba(230, 189, 115, 0.35); border-color: var(--gold); }
+.map-wrapper .pin-presence-badge { pointer-events: none !important; }
+</style>
+
 </style>
 </head>
 
