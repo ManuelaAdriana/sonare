@@ -203,43 +203,48 @@ body{padding:12px 9px 40px}
 </nav>
 
 <section id="view-planta" class="view active">
-<div class="section-title"><h3>MAPA DO EVENTO</h3><span class="muted">Toque numa mesa</span></div>
-<div class="map-panel">
-<div id="routeNotice" class="route-notice"></div>
-<div class="map-wrapper">
-<img src="planta.jpeg" class="map-image" alt="Planta de distribuição das mesas Carla e Heraldo">
+    <div class="section-title"><h3>MAPA DO EVENTO</h3><span class="muted">Toque numa mesa</span></div>
+    <div class="map-panel">
+        <div id="routeNotice" class="route-notice"></div>
+        <div class="map-wrapper">
+            <img src="planta1.jpeg" class="map-image" alt="Planta de distribuição das mesas">
 
-<button class="pin rectangular" id="mesa1" style="left:35.8%;top:38.4%" aria-label="Mesa 1"></button>
-<button class="pin rectangular" id="mesa2" style="left:22.9%;top:35.7%" aria-label="Mesa 2"></button>
-<button class="pin vertical" id="mesa3" style="left:11.3%;top:40.2%" aria-label="Mesa 3"></button>
-<button class="pin rectangular" id="mesa4" style="left:35.9%;top:53.8%" aria-label="Mesa 4"></button>
-<button class="pin rectangular" id="mesa5" style="left:22.9%;top:48.8%" aria-label="Mesa 5"></button>
-<button class="pin rectangular" id="mesa6" style="left:35.9%;top:66.1%" aria-label="Mesa 6"></button>
-<button class="pin rectangular" id="mesa7" style="left:22.9%;top:61.5%" aria-label="Mesa 7"></button>
-<button class="pin rectangular" id="mesa8" style="left:35.9%;top:77.6%" aria-label="Mesa 8"></button>
-<button class="pin rectangular" id="mesa9" style="left:22.9%;top:73.3%" aria-label="Mesa 9"></button>
-<button class="pin rectangular" id="mesa10" style="left:23%;top:86%" aria-label="Mesa 10"></button>
-<button class="pin vertical" id="mesa11" style="left:11.3%;top:81%" aria-label="Mesa 11"></button>
-<button class="pin rectangular" id="mesa12" style="left:65.6%;top:35.7%" aria-label="Mesa 12"></button>
-<button class="pin rectangular" id="mesa13" style="left:78.8%;top:35.7%" aria-label="Mesa 13"></button>
-<button class="pin vertical" id="mesa14" style="left:89.4%;top:38.6%" aria-label="Mesa 14"></button>
-<button class="pin rectangular" id="mesa15" style="left:65.6%;top:47.5%" aria-label="Mesa 15"></button>
-<button class="pin rectangular" id="mesa16" style="left:78.8%;top:48.8%" aria-label="Mesa 16"></button>
-<button class="pin rectangular" id="mesa17" style="left:65.6%;top:58.8%" aria-label="Mesa 17"></button>
-<button class="pin rectangular" id="mesa18" style="left:78.8%;top:61%" aria-label="Mesa 18"></button>
-<button class="pin rectangular" id="mesa19" style="left:65.6%;top:70.6%" aria-label="Mesa 19"></button>
-<button class="pin rectangular" id="mesa20" style="left:78.8%;top:70.6%" aria-label="Mesa 20"></button>
-<button class="pin rectangular" id="mesa21" style="left:65.6%;top:84.2%" aria-label="Mesa 21"></button>
-<button class="pin rectangular" id="mesa22" style="left:78.8%;top:85.1%" aria-label="Mesa 22"></button>
-<button class="pin vertical" id="mesa23" style="left:89.8%;top:81.2%" aria-label="Mesa 23"></button>
-</div>
-</div>
+            <!-- Fileira Superior (Junto à Mesa d'Honra) -->
+            <button class="pin rectangular" id="mesa5" style="left:12.6%;top:20.5%" aria-label="Mesa 5"></button>
+            <button class="pin rectangular" id="mesa3" style="left:25.2%;top:20.5%" aria-label="Mesa 3"></button>
+            <button class="pin rectangular" id="mesa1" style="left:36.8%;top:20.5%" aria-label="Mesa 1"></button>
+            <button class="pin rectangular" id="mesa2" style="left:62.5%;top:20.5%" aria-label="Mesa 2"></button>
+            <button class="pin rectangular" id="mesa4" style="left:74.4%;top:20.5%" aria-label="Mesa 4"></button>
+            <button class="pin rectangular" id="mesa9" style="left:86.2%;top:20.5%" aria-label="Mesa 9"></button>
+
+            <!-- Área Central + As 4 Mesas em "S" (10, 6, 7, 14) -->
+            <button class="pin rectangular" id="mesa10" style="left:19.2%;top:43.5%" aria-label="Mesa 10 (S)"></button>
+            <button class="pin rectangular" id="mesa8" style="left:31.2%;top:38.2%" aria-label="Mesa 8"></button>
+            <button class="pin rectangular" id="mesa11" style="left:31.2%;top:51.5%" aria-label="Mesa 11"></button>
+            <button class="pin rectangular" id="mesa6" style="left:41.5%;top:43.5%" aria-label="Mesa 6 (S)"></button>
+
+            <button class="pin rectangular" id="mesa7" style="left:68.8%;top:43.5%" aria-label="Mesa 7 (S)"></button>
+            <button class="pin rectangular" id="mesa17" style="left:80.5%;top:44.5%" aria-label="Mesa 17"></button>
+            <button class="pin rectangular" id="mesa14" style="left:91.5%;top:51.0%" aria-label="Mesa 14 (S)"></button>
+
+            <!-- Fileira Inferior -->
+            <button class="pin rectangular" id="mesa15" style="left:7.8%;top:71.2%" aria-label="Mesa 15"></button>
+            <button class="pin rectangular" id="mesa12" style="left:20.5%;top:71.2%" aria-label="Mesa 12"></button>
+            <button class="pin rectangular" id="mesa13" style="left:34.2%;top:71.2%" aria-label="Mesa 13"></button>
+
+            <button class="pin rectangular" id="mesa16" style="left:65.5%;top:71.2%" aria-label="Mesa 16"></button>
+            <button class="pin rectangular" id="mesa18" style="left:78.2%;top:71.2%" aria-label="Mesa 18"></button>
+            <button class="pin rectangular" id="mesa19" style="left:91.8%;top:75.5%" aria-label="Mesa 19"></button>
+        </div>
+    </div>
 </section>
+
+
 
 <section id="view-mesas" class="view">
     <div class="section-title">
         <h3>GESTÃO DE MESAS</h3>
-        <span id="tableResults" class="muted">23 mesas</span>
+        <span id="tableResults" class="muted">19 mesas</span>
     </div>
 
     <input type="search" id="tableSearch" class="search" placeholder="⌕ Pesquisar mesa pelo número ou nome..." autocomplete="off">
@@ -325,61 +330,403 @@ async function unlockSite(event){
     }
 }
 
-
-
 const TABLES_CONFIG = [
-{number:1,capacity:10,label:"Taj Mahal"},
-{number:2,capacity:10,label:"Hagia Sophia"},
-{number:3,capacity:10,label:"Pavilhão de Barcelona"},
-{number:4,capacity:10,label:"Panteão de Roma"},
-{number:5,capacity:10,label:"Catedral de Notre-Dame"},
-{number:6,capacity:10,label:"Museu Guggenheim"},
-{number:7,capacity:10,label:"Ponte de Brooklyn"},
-{number:8,capacity:10,label:"Casa Dançante"},
-{number:9,capacity:10,label:"Sagrada Família"},
-{number:10,capacity:10,label:"Torre de Pisa"},
-{number:11,capacity:10,label:"Ópera de Sydney"},
-{number:12,capacity:10,label:"Partenon de Atenas"},
-{number:13,capacity:10,label:"Viaduto de Millau"},
-{number:14,capacity:10,label:"Empire State Building"},
-{number:15,capacity:10,label:"Arco do Triunfo"},
-{number:16,capacity:10,label:"Villa Savoye"},
-{number:17,capacity:10,label:"Torre Eiffel"},
-{number:18,capacity:10,label:"Coliseu de Roma"},
-{number:19,capacity:10,label:"Pirâmide de Gizé"},
-{number:20,capacity:10,label:"Basílica de São Pedro"},
-{number:21,capacity:10,label:"Centro Pompidou"},
-{number:22,capacity:10,label:"Burj Khalifa"},
-{number:23,capacity:10,label:"Fallingwater"}
+    {number:1,capacity:10,label:"Marselha"},
+    {number:2,capacity:10,label:"Paris"},
+    {number:3,capacity:10,label:"Montpellier"},
+    {number:4,capacity:12,label:"Lyon"},
+    {number:5,capacity:12,label:"Estrasburgo"},
+    {number:6,capacity:23,label:"Dijon"},
+    {number:7,capacity:25,label:"Canes"},
+    {number:8,capacity:12,label:"Versalhes"},
+    {number:9,capacity:12,label:"Grenoble"},
+    {number:10,capacity:24,label:"Toulouso"},
+    {number:11,capacity:12,label:"Nice"},
+    {number:12,capacity:12,label:"Bordeaux"},
+    {number:13,capacity:12,label:"Amboise"},
+    {number:14,capacity:24,label:"Ferrette"},
+    {number:15,capacity:12,label:"Clamart"},
+    {number:16,capacity:12,label:"Douai"},
+    {number:17,capacity:12,label:"Dunquerque"},
+    {number:18,capacity:12,label:"Monsat Michele"},
+    {number:19,capacity:12,label:"Lê Chambon Su"}
 ];
 
-
-
-  const GUEST_GROUPS = [
-{name:"Heraldo · Taj Mahal",table:1,category:"Família Heraldo",names:[{name:"MUCOBORA E CARMINZE",party:2},{name:"AUGUSTO PAULINO E ESPOSA",party:2},{name:"JOSÉ PRAYANKAH E ESPOSA",party:2},{name:"JOSÉ CARRILHO E ESPOSA",party:2}]},
-{name:"Heraldo · Panteão de Roma",table:4,category:"Família Heraldo",names:[{name:"PAULO FUMANE E ESPOSA",party:2},{name:"BEATRIZ BUCHILLI E ESPOSO",party:2},{name:"ELISA VIEIRA",party:1},{name:"LUCIA RIBEIRO",party:1},{name:"JOÃO MACARINGUE E ESPOSA",party:2},{name:"JÚLIO NUNES E ESPOSA",party:2}]},
-{name:"Heraldo · Torre Eiffel",table:17,category:"Família Heraldo",names:[{name:"EDUARDO ALEXANDRE E ESPOSA",party:2},{name:"ROGÉRIO UTHUI E ESPOSA",party:2},{name:"STELLA MENDONÇA E ESPOS0",party:2},{name:"DANILO NANLÁ E ESPOSA",party:2},{name:"GERALDO SOTOMANE E ESPOSA",party:2}]},
-{name:"Heraldo · Pirâmide de Gizé",table:19,category:"Família Heraldo",names:[{name:"RUI COSTA E ESPOSA",party:2},{name:"MIKE E ESPOSA",party:2},{name:"IVO E ESPOSA",party:2},{name:"IDÁLIO DJUVANE E ESPOSA",party:2},{name:"CÂNDIDA",party:2}]},
-{name:"Heraldo · Hagia Sophia",table:2,category:"Família Heraldo",names:[{name:"ELVINO E ELVIRA",party:2},{name:"ORLANDO COSSA E ESPOSA",party:2},{name:"ANTÓNO MBIZA",party:2},{name:"LUISA DAVIDE",party:2},{name:"ENSA ESTEVAM",party:2}]},
-{name:"Heraldo · Villa Savoye",table:16,category:"Família Heraldo",names:[{name:"JOAO MUCOBORA",party:1},{name:"BELINHA",party:1},{name:"AUGUSTO E ESPOSA",party:2},{name:"JUNIOR ALAFO E NAMORADA",party:2},{name:"JERTRUDES CHAUQUE",party:1},{name:"RICARDINA MABUTANA",party:1},{name:"MARINELA",party:1}]},
-{name:"Heraldo · Coliseu de Roma",table:18,category:"Família Heraldo",names:[{name:"LITO E GLENDA",party:2},{name:"ALEX E MIDINHA",party:2},{name:"MUNDINHO E ROSA",party:2},{name:"IVAN E TINA",party:2},{name:"MIMI E ESPOSO",party:2}]},
-{name:"Heraldo · Catedral de Notre-Dame",table:5,category:"Família Heraldo",names:[{name:"DERCIO E MICAELA",party:2},{name:"EUSÉBIO E TERESA",party:2},{name:"ALDA",party:2},{name:"JOAQUÍM VERISSIMO E ESPOSA",party:2},{name:"LUÍS BUCHIR E ESPOSA",party:2}]},
-{name:"Heraldo · Basílica de São Pedro",table:20,category:"Família Heraldo",names:[{name:"EMANUEL E LIBANIA",party:2},{name:"FREDE E CARLA",party:2},{name:"MARIO E FERNANDA",party:2},{name:"RICK E ANASTACIA",party:2},{name:"WANDA",party:1},{name:"NORTON",party:1}]},
-{name:"Heraldo · Sagrada Família",table:9,category:"Família Heraldo",names:[{name:"ALEX E ESPERANCA",party:2},{name:"NELSON MAUNZE E AMELIA",party:2},{name:"LAURA E ESPOSO",party:2},{name:"DINIS E ANGELA",party:2},{name:"ALY SICOLA",party:2}]},
-{name:"Heraldo · Pavilhão de Barcelona",table:3,category:"Família Heraldo",names:[{name:"DJIMO E JULINHA",party:2},{name:"REGINA VAHIA",party:2},{name:"STELA E NAZIR",party:2},{name:"FINA E CAULA",party:2},{name:"MAX E FAUZIA",party:2}]},
-{name:"Heraldo · Empire State Building",table:14,category:"Família Heraldo",names:[{name:"WAR",party:1},{name:"NLAKHANO",party:1},{name:"LELO",party:1},{name:"EKOMO",party:1},{name:"MUAK",party:1},{name:"KERANI",party:1},{name:"JOB",party:1},{name:"CAIO",party:1},{name:"JONIL",party:1},{name:"DINNY",party:1}]},
-{name:"Heraldo · Fallingwater",table:23,category:"Família Heraldo",names:[{name:"LIBANIA",party:1},{name:"VICTORIA",party:1},{name:"NELL",party:1},{name:"DILZA",party:1},{name:"LUCK",party:1},{name:"OVUWA",party:1},{name:"KIANO",party:1},{name:"GABY",party:1},{name:"JEMIMA",party:1},{name:"JUNIOR",party:1}]},
-{name:"Elina/Heraldo · Viaduto de Millau",table:13,category:"Família Elina/Heraldo",names:[{name:"ELINA SITÓE",party:1},{name:"TELMA",party:1},{name:"JOANA SITÓE",party:1},{name:"BELINHO (ESPOSO)",party:1},{name:"ROBERTO",party:1},{name:"YASMIN",party:1},{name:"ALBERTO",party:1},{name:"JEREMIAS",party:1},{name:"ESMERALDA",party:1},{name:"JORGITO",party:1}]},
-{name:"Elina/Heraldo · Ponte de Brooklyn",table:7,category:"Família Elina/Heraldo",names:[{name:"MOISÉS SITÓE",party:1},{name:"ISABEL (ESPOSA)",party:1},{name:"MALINGA",party:1},{name:"ELINA",party:1},{name:"AUGUSTO",party:1},{name:"ESPOSA",party:1},{name:"MIOSÉS",party:1},{name:"ESPOSA",party:1},{name:"JOEL",party:1},{name:"ESPOSA",party:1}]},
-{name:"Elina/Heraldo · Torre de Pisa",table:10,category:"Família Elina/Heraldo",names:[{name:"VASCO",party:1},{name:"CAROLINA (ESPOSA)",party:1},{name:"ANA",party:1},{name:"MARTA",party:1},{name:"ETEL",party:1},{name:"JOANA",party:1},{name:"JOANINHA",party:1},{name:"POMEIZIL",party:1},{name:"CAROLINA",party:1},{name:"VANINHA",party:1}]},
-{name:"Carla · Partenon de Atenas",table:12,category:"Família Carla",names:[{name:"LUÍS FABIÃO MATE",party:1},{name:"GUILHERMINA ANTÓNIA GUIHOLE",party:1},{name:"SILVANO CHICANE",party:1},{name:"ESPOSA",party:1},{name:"VOVO EVARISTO",party:1},{name:"VOVO REGINA",party:1},{name:"LOPES LHUMAIO",party:1},{name:"ESPOSA",party:1},{name:"TIO SANTOS",party:1},{name:"ESPOSA",party:1}]},
-{name:"Carla · Arco do Triunfo",table:15,category:"Família Carla",names:[{name:"SANIA MATE",party:1},{name:"PAULO IVO",party:1},{name:"CARLOS",party:1},{name:"ESPOSA",party:1},{name:"RUI",party:1},{name:"ESPOSA",party:1},{name:"UBALDINA",party:1},{name:"ESPOSO",party:1},{name:"CREMILDO",party:1},{name:"ESPOSA",party:1}]},
-{name:"Carla · Museu Guggenheim",table:6,category:"Família Carla",names:[{name:"YULA MATE",party:1},{name:"MAURO MATE",party:1},{name:"JOÃO",party:1},{name:"ESPOSA",party:1},{name:"JÚLIO COSSA",party:1},{name:"ESPOSA",party:1},{name:"TININHA",party:1},{name:"ESPOSO",party:1},{name:"EDUARDO",party:1},{name:"ESPOSA",party:1}]},
-{name:"Carla · Casa Dançante",table:8,category:"Família Carla",names:[{name:"HELENA",party:1},{name:"ESPOSO",party:1},{name:"JANETA",party:1},{name:"ESPOSO",party:1},{name:"TIA PERCINA",party:1},{name:"TIA ALBERTINA",party:1},{name:"MANUEL MACAMO",party:1},{name:"ESPOSA",party:1},{name:"CHADREQUE",party:1},{name:"ESPOSA",party:1}]},
-{name:"Carla · Centro Pompidou",table:21,category:"Família Carla",names:[{name:"TEODORA",party:1},{name:"ESPOSO",party:1},{name:"ARLINDO (PAPAITO)",party:1},{name:"ESPOSA",party:1},{name:"HORTÊNCIA",party:1},{name:"CLAUDIA",party:1},{name:"ACOMPANHANTE",party:1},{name:"TELMA ALMOÇO",party:1},{name:"SHEILA",party:1}]},
-{name:"Carla · Burj Khalifa",table:22,category:"Família Carla",names:[{name:"EDITE",party:1},{name:"JULIO",party:1},{name:"AIRINE",party:1},{name:"CLÉRCIO",party:1},{name:"EMILIA HALAR",party:1},{name:"EDSON",party:1},{name:"YARA FERREIRA",party:1},{name:"FINA",party:1},{name:"YARA FAELA",party:1},{name:"VÂNIA",party:1}]},
-{name:"Carla/Heraldo · Ópera de Sydney",table:11,category:"Família Carla/Heraldo",names:[{name:"EUFRASIO",party:1},{name:"ESPOSA",party:1},{name:"JIBRAIL",party:1},{name:"ESPOSA",party:1},{name:"PEDRO HALAR JR.",party:1},{name:"LUMINA BAPTISTA",party:1},{name:"OTTO MENETE",party:1},{name:"JUNIOR COSSA",party:1},{name:"ESPOSA",party:1}]}
+const GUEST_GROUPS = [
+    {
+        name: "Mesa 01 · Marselha",
+        table: 1,
+        category: "Marselha",
+        names: [
+            {name:"Pedro Paulino",party:1},
+            {name:"Suzana",party:1},
+            {name:"Simão",party:1},
+            {name:"Elisa",party:1},
+            {name:"Elias",party:1},
+            {name:"Rosa",party:1},
+            {name:"Delito",party:1},
+            {name:"Lulu",party:1},
+            {name:"Santos",party:1},
+            {name:"Edna",party:1}
+        ]
+    },
+    {
+        name: "Mesa 02 · Paris",
+        table: 2,
+        category: "Paris",
+        names: [
+            {name:"Esperança Majimeja",party:1},
+            {name:"Sariel Nhabinde",party:1},
+            {name:"Augusto Cossa e Esposa",party:2},
+            {name:"Felisberto Tivane",party:1},
+            {name:"Lordina Tivane",party:1},
+            {name:"Eusebio Tchebe e Esposa",party:2},
+            {name:"Xavier Zandamela e Esposa",party:2}
+        ]
+    },
+    {
+        name: "Mesa 03 · Montpellier",
+        table: 3,
+        category: "Montpellier",
+        names: [
+            {name:"Leonilda Sanveca e Esposo",party:2},
+            {name:"Boaventura Aleixo",party:1},
+            {name:"Edna",party:1},
+            {name:"Jorge Nbanze e Esposa",party:2},
+            {name:"Ana Boa",party:1},
+            {name:"Lubelia Cossa",party:1},
+            {name:"Gizela e Esposo",party:2}
+        ]
+    },
+    {
+        name: "Mesa 04 · Lyon",
+        table: 4,
+        category: "Lyon",
+        names: [
+            {name:"Maria Nhambe",party:1},
+            {name:"Frutuoso Mucheca",party:1},
+            {name:"Sarita Mucheca",party:1},
+            {name:"Rosa Mucheca",party:1},
+            {name:"Cristina Mataruca",party:1},
+            {name:"Maria Macamo",party:1},
+            {name:"Beatriz Mataruca",party:1},
+            {name:"Odete",party:1},
+            {name:"Monica Boca",party:1},
+            {name:"Anselmo Mucheca",party:1},
+            {name:"Eugenia Mucheca",party:1},
+            {name:"Tio Lázaro",party:1}
+        ]
+    },
+    {
+        name: "Mesa 05 · Estrasburgo",
+        table: 5,
+        category: "Estrasburgo",
+        names: [
+            {name:"Ligia Sitoe",party:1},
+            {name:"Rossana Carimo",party:1},
+            {name:"Samir",party:1},
+            {name:"Ana Celia",party:1},
+            {name:"Celio Zungule",party:1},
+            {name:"Celia Andrade",party:1},
+            {name:"Aurora Bila",party:1},
+            {name:"Waldemar Monteiro",party:1},
+            {name:"Elda Monteiro",party:1},
+            {name:"Miriam Germano",party:1},
+            {name:"Ernestina Machado",party:1},
+            {name:"Ninete Marilia",party:1}
+        ]
+    },
+    {
+        name: "Mesa 06 · Dijon",
+        table: 6,
+        category: "Dijon",
+        names: [
+            {name:"Adelina Langa",party:1},
+            {name:"Benjamin Nandja",party:1},
+            {name:"Angela Ginoca",party:1},
+            {name:"Bila",party:1},
+            {name:"Benedita Langa",party:1},
+            {name:"Vudio",party:1},
+            {name:"Ivete Macheve",party:1},
+            {name:"Lucio Artiel",party:1},
+            {name:"Natercia Laice",party:1},
+            {name:"Beto Matsolo",party:1},
+            {name:"Acacia Bengala",party:1},
+            {name:"Bengala",party:1},
+            {name:"Eunice Parafino",party:1},
+            {name:"Fernando Pechisso",party:1},
+            {name:"Luisa Zandamela",party:1},
+            {name:"Francisco Orlando",party:1},
+            {name:"Anilza",party:1},
+            {name:"Carlota Cossa",party:1},
+            {name:"Dercio",party:1},
+            {name:"Joana Timba",party:1},
+            {name:"Vasco",party:1},
+            {name:"Berta Tchamo",party:1},
+            {name:"Jose Mucavel",party:1}
+        ]
+    },
+    {
+        name: "Mesa 07 · Canes",
+        table: 7,
+        category: "Canes",
+        names: [
+            {name:"Adelia Pinto",party:1},
+            {name:"Jessica Jemusse",party:1},
+            {name:"Azarias Maunze e Esposa",party:2},
+            {name:"Rosa Magalhaes",party:1},
+            {name:"Magalhaes",party:1},
+            {name:"Stella Maputumane e Esposo",party:2},
+            {name:"Atanassia Pachisso",party:1},
+            {name:"Onorio Chavel",party:1},
+            {name:"Marcia",party:1},
+            {name:"Sonia",party:1},
+            {name:"Julieta Mabjaia",party:1},
+            {name:"Custódia Tembe",party:1},
+            {name:"José",party:1},
+            {name:"Matilde Tamele",party:1},
+            {name:"Chirute",party:1},
+            {name:"Clarice Claristena",party:1},
+            {name:"Leta",party:1},
+            {name:"Lucia Tembe",party:1},
+            {name:"Rute Mabui",party:1},
+            {name:"Luisa Matlhombe e Esposo",party:2},
+            {name:"Cidalia Mathlombe e Esposo",party:2}
+        ]
+    },
+    {
+        name: "Mesa 08 · Versalhes",
+        table: 8,
+        category: "Versalhes",
+        names: [
+            {name:"Engracia Guambe",party:1},
+            {name:"Tomás Guambe",party:1},
+            {name:"Sergio Matsinhe",party:1},
+            {name:"Natasha Matsinhe",party:1},
+            {name:"Vicente Matsinhe",party:1},
+            {name:"Emilia Matsinhe",party:1},
+            {name:"Euclides Abrao",party:1},
+            {name:"Dadinha",party:1},
+            {name:"Bento Machava",party:1},
+            {name:"Pipa",party:1},
+            {name:"Paulo Mataruca",party:1},
+            {name:"Jéssica Mataruca",party:1}
+        ]
+    },
+    {
+        name: "Mesa 09 · Grenoble",
+        table: 9,
+        category: "Grenoble",
+        names: [
+            {name:"Sebastiao",party:1},
+            {name:"Dgita",party:1},
+            {name:"Gilberto Machava",party:1},
+            {name:"Josenalda Machava",party:1},
+            {name:"Geraldo",party:1},
+            {name:"Nanda",party:1},
+            {name:"Raul Mucheca",party:1},
+            {name:"Cacilda Mucheca",party:1},
+            {name:"Felicia Mboana e Esposo",party:2},
+            {name:"Janete Mussa e Esposo",party:2}
+        ]
+    },
+    {
+        name: "Mesa 10 · Toulouso",
+        table: 10,
+        category: "Toulouso",
+        names: [
+            {name:"Neo Boca",party:1},
+            {name:"Gloria",party:1},
+            {name:"Irati Saute",party:1},
+            {name:"Anais",party:1},
+            {name:"Nuno",party:1},
+            {name:"Marcia",party:1},
+            {name:"Mauro e Esposa",party:2},
+            {name:"Paulo Lucas",party:1},
+            {name:"Cyntia",party:1},
+            {name:"Bango",party:1},
+            {name:"Nayara",party:1},
+            {name:"Bruno Chiche e Esposa",party:2},
+            {name:"Pinho e Esposa",party:2},
+            {name:"Erick Mahanjane",party:1},
+            {name:"Luís Perreira e Esposa",party:2},
+            {name:"Flavio Tamele",party:1},
+            {name:"Brigite",party:1},
+            {name:"Merrime",party:1},
+            {name:"Carmen",party:1},
+            {name:"Anselmo Mucheca",party:1}
+        ]
+    },
+    {
+        name: "Mesa 11 · Nice",
+        table: 11,
+        category: "Nice",
+        names: [
+            {name:"Yann Boca",party:1},
+            {name:"Juliana Mike",party:1},
+            {name:"Ovidio Rodolfo",party:1},
+            {name:"Elton Mulhovo",party:1},
+            {name:"Melissa Chiquele",party:1},
+            {name:"Loren Mhula",party:1},
+            {name:"Keylla Craveirinha",party:1},
+            {name:"Bryan Mataruca",party:1},
+            {name:"Daniela Quinhas",party:1},
+            {name:"Mayara Amade",party:1},
+            {name:"Joao Chissano",party:1},
+            {name:"Aiko Mataveia",party:1}
+        ]
+    },
+    {
+        name: "Mesa 12 · Bordeaux",
+        table: 12,
+        category: "Bordeaux",
+        names: [
+            {name:"Ashley Boca",party:1},
+            {name:"Nicole Mataruca",party:1},
+            {name:"Michele Matsinhe",party:1},
+            {name:"Vatka Mucheca",party:1},
+            {name:"Walasse Nhancale",party:1},
+            {name:"Wilka Mucheca",party:1},
+            {name:"Daniela Mataruca",party:1},
+            {name:"Ulisses Matsinhe",party:1},
+            {name:"Ayana Matsinhe",party:1},
+            {name:"Tariko Matsinhe",party:1},
+            {name:"Khensile Guambe",party:1},
+            {name:"Thandi",party:1}
+        ]
+    },
+    {
+        name: "Mesa 13 · Amboise",
+        table: 13,
+        category: "Amboise",
+        names: [
+            {name:"Kevin Mataruca",party:1},
+            {name:"Lidia Mataruca",party:1},
+            {name:"Sheila Ouana",party:1},
+            {name:"Danilo Cossa",party:1},
+            {name:"Elly Mataveia",party:1},
+            {name:"Americo Moioio",party:1},
+            {name:"Celia Chachine e Esposo",party:2},
+            {name:"Deize Aguiar e Esposo",party:2},
+            {name:"Celito Mathe e Esposa",party:2}
+        ]
+    },
+    {
+        name: "Mesa 14 · Ferrette",
+        table: 14,
+        category: "Ferrette",
+        names: [
+            {name:"Rosa Fumo e Esposo",party:2},
+            {name:"Mariazinha",party:1},
+            {name:"Rita Mapie e Esposo",party:2},
+{name:"Marta Pinoca e Esposo",party:2},
+{name:"Elisinha Ouana e Esposo",party:2},
+{name:"Laura Albuquerque",party:1},
+{name:"Virgínia Cossa",party:1},
+{name:"Elsa Alburquerque",party:1},
+{name:"Ana Paula Sitoi",party:1},
+{name:"Ernesto",party:1},
+{name:"Rita",party:1},
+{name:"Sancho",party:1},
+{name:"Olga Sitoe",party:1},
+{name:"Laice Manhique",party:1},
+{name:"Maria Sitoi",party:1},
+{name:"Mae Edna",party:1},
+{name:"Pai Edna",party:1},
+{name:"Sarita Ouana",party:1},
+{name:"Georgina Manganhela",party:1},
+{name:"Gilda Machonissa",party:1}
+]
+},
+{
+name: "Mesa 15 · Clamart",
+table: 15,
+category: "Clamart",
+names: [
+{name:"Egidio Cueteia",party:1},
+{name:"Vania Mataruca",party:1},
+{name:"Tomasia Mataruca",party:1},
+{name:"Tiago Nhazilo",party:1},
+{name:"Djokito Mataruca",party:1},
+{name:"Idelson Simbine",party:1},
+{name:"Isabel Simbine",party:1},
+{name:"Gilda Covane",party:1},
+{name:"Dircie Mataruca",party:1},
+{name:"Nikson",party:1},
+{name:"Fayza Mataruca e Esposo",party:2}
+]
+},
+{
+name: "Mesa 16 · Douai",
+table: 16,
+category: "Douai",
+names: [
+{name:"Tina Mataruca",party:1},
+{name:"Ema Mataruca e Esposo",party:2},
+{name:"Gina Mataruca e Esposo",party:2},
+{name:"Carlos Mataruca",party:1},
+{name:"Isabel Mataruca",party:1},
+{name:"Lilianoupolis Mataruca",party:1},
+{name:"Noe Jemusse",party:1},
+{name:"Leticia Afilhada",party:1},
+{name:"Benia Batista e Esposo",party:2}
+]
+},
+{
+name: "Mesa 17 · Dunquerque",
+table: 17,
+category: "Dunquerque",
+names: [
+{name:"Luis Muhai",party:1},
+{name:"Bless",party:1},
+{name:"Apolinario",party:1},
+{name:"Deize",party:1},
+{name:"Tony Muhai",party:1},
+{name:"Celia Muhai",party:1},
+{name:"Olga Cavele",party:1},
+{name:"Carmen Muhai e Esposo",party:2},
+{name:"Pedro Muhai",party:1},
+{name:"Juvenal Mthlombe e Esposo",party:2}
+]
+},
+{
+name: "Mesa 18 · Monsat Michele",
+table: 18,
+category: "Monsat Michele",
+names: [
+{name:"Alberto Boca",party:1},
+{name:"Lucia",party:1},
+{name:"Monica Santos Boca e Noivo",party:2},
+{name:"Nercia Boca",party:1},
+{name:"Justino",party:1},
+{name:"Americo Santos Boca",party:1},
+{name:"Chantel",party:1},
+{name:"Santos Boca Junior",party:1},
+{name:"Deize Nhancale",party:1},
+{name:"Pepito",party:1},
+{name:"Liandra Ouana",party:1}
+]
+},
+{
+name: "Mesa 19 · Lê Chambon Su",
+table: 19,
+category: "Lê Chambon Su",
+names: [
+{name:"Beloca Mataruca",party:1},
+{name:"Fanito",party:1},
+{name:"Adelaide Tembe",party:1},
+{name:"Edna Tembe",party:1},
+{name:"Jose Passe",party:1},
+{name:"Toni",party:1},
+{name:"Edson Mataruca",party:1},
+{name:"Delta Jemusse e Esposo",party:2},
+{name:"Nucha",party:1},
+{name:"Julia",party:1},
+{name:"Ranito",party:1}
+]
+}
 ];
+
 
 const KEY='carla_heraldo_convidados_v1';
 let guests=[];
@@ -544,99 +891,73 @@ function metrics(){
     updatePins();
 }
 
+function nomeMesa(n){
+    const letras = { 10: 'A', 6: 'B', 7: 'C', 14: 'D' };
+    return letras[Number(n)] ? 'Mesa ' + letras[Number(n)] : 'Mesa ' + String(n).padStart(2, '0');
+}
+
 function updatePins(){
-document.querySelectorAll('.pin').forEach(pin=>{
-let n=Number(pin.id.replace('mesa',''));
-let count=tableStats(n).arrived;
+    document.querySelectorAll('.pin').forEach(function(pin){
+        let n = Number(pin.id.replace('mesa', ''));
+        let count = tableStats(n).arrived;
 
-let badge=pin.querySelector('.pin-presence-badge');
-if(!badge){
-badge=document.createElement('span');
-badge.className='pin-presence-badge';
-pin.appendChild(badge);
+        let badge = pin.querySelector('.pin-presence-badge');
+        if (!badge) {
+            badge = document.createElement('span');
+            badge.className = 'pin-presence-badge';
+            pin.appendChild(badge);
+        }
+
+        badge.textContent = count;
+        badge.classList.toggle('visible', count > 0);
+        pin.title = nomeMesa(n) + ': ' + count + ' presente(s)';
+    });
 }
 
-badge.textContent=count;
-badge.classList.toggle('visible',count>0);
-pin.title='Mesa '+n+': '+count+' presente(s)';
-});
-}
-
-
-/* CARTÕES DAS MESAS */
 function tableCard(t){
-let s=tableStats(t.number);
-let pct=s.party?Math.round(s.arrived/s.party*100):0;
-let complete=s.arrived===s.party;
+    let s = tableStats(t.number);
+    let pct = s.party ? Math.round(s.arrived / s.party * 100) : 0;
+    let complete = s.arrived === s.party;
 
-return `
-<article class="table-card">
-<div class="table-head">
-<strong>Mesa ${String(t.number).padStart(2,'0')}</strong>
-<span class="pill ${complete?'done':''}">
-${complete?'COMPLETA':'A ENCHER'}
-</span>
-</div>
+    let dotsHtml = Array.from({ length: Math.min(s.party, 25) }, function(_, i){
+        return '<i class="dot ' + (i < s.arrived ? 'on' : '') + '"></i>';
+    }).join('');
 
-<div style="font-size:12px;color:var(--muted);margin-top:8px">
-${t.label}
-</div>
-
-<div class="occupancy">
-${s.arrived}<small> / ${s.party}</small>
-</div>
-
-<div class="bar">
-<i style="width:${pct}%"></i>
-</div>
-
-<div class="dots">
-${Array.from({length:Math.min(s.party,24)},(_,i)=>
-`<i class="dot ${i<s.arrived?'on':''}"></i>`
-).join('')}
-</div>
-
-<div class="table-foot">
-<span>Faltam <b style="color:var(--gold)">${s.party-s.arrived}</b></span>
-<span>${t.capacity} lugares</span>
-</div>
-
-<button class="btn dark" style="width:100%;margin-top:13px"
-onclick="openTable(${t.number})">
-Gerir mesa →
-</button>
-</article>`;
+    return '<article class="table-card">' +
+        '<div class="table-head">' +
+            '<strong>' + nomeMesa(t.number) + '</strong>' +
+            '<span class="pill ' + (complete ? 'done' : '') + '">' + (complete ? 'COMPLETA' : 'A ENCHER') + '</span>' +
+        '</div>' +
+        '<div style="font-size:12px;color:var(--muted);margin-top:8px">' + esc(t.label) + '</div>' +
+        '<div class="occupancy">' + s.arrived + '<small> / ' + s.party + '</small></div>' +
+        '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="dots">' + dotsHtml + '</div>' +
+        '<div class="table-foot">' +
+            '<span>Faltam <b style="color:var(--gold)">' + (s.party - s.arrived) + '</b></span>' +
+            '<span>' + t.capacity + ' lugares</span>' +
+        '</div>' +
+        '<button class="btn dark" style="width:100%;margin-top:13px" onclick="openTable(' + t.number + ')">Gerir mesa →</button>' +
+    '</article>';
 }
 
 function renderTables(){
+    const query = norm($('tableSearch').value);
+    const filtered = TABLES_CONFIG.filter(function(t){
+        const s = tableStats(t.number);
+        const searchText = norm(nomeMesa(t.number) + ' Mesa ' + t.number + ' ' + t.label);
+        const matchesSearch = !query || searchText.includes(query);
+        const matchesFilter =
+            currentFilter === 'all' ||
+            (currentFilter === 'pending' && s.arrived < s.party) ||
+            (currentFilter === 'done' && s.arrived === s.party);
 
-const query=norm($('tableSearch').value);
+        return matchesSearch && matchesFilter && s.list.length > 0;
+    });
 
-const filtered=TABLES_CONFIG.filter(t=>{
-
-const s=tableStats(t.number);
-
-const searchText=norm(
-'Mesa '+t.number+' '+
-String(t.number).padStart(2,'0')+' '+
-t.label
-);
-
-const matchesSearch=!query||searchText.includes(query);
-
-const matchesFilter=
-currentFilter==='all'||
-(currentFilter==='pending'&&s.arrived<s.party)||
-(currentFilter==='done'&&s.arrived===s.party);
-
-return matchesSearch&&matchesFilter&&s.list.length>0;
-});
-
-$('tableResults').textContent=filtered.length+' mesas encontradas';
-
-$('tablesGrid').innerHTML=filtered.length
-?filtered.map(tableCard).join('')
-:'<div class="empty">Nenhuma mesa encontrada. Verifica o número ou o nome da mesa.</div>';
+    $('tableResults').textContent = filtered.length + ' mesas encontradas';
+    $('tablesGrid').innerHTML = filtered.length
+        ? filtered.map(tableCard).join('')
+        : '<div class="empty">Nenhuma mesa encontrada. Verifica o número, letra ou o nome da mesa.</div>';
 }
 
 function esc(s){
@@ -650,13 +971,11 @@ function esc(s){
         })[c];
     });
 }
-
 function guestCard(g){
     let arrived = g.arrived >= g.party;
     let iniciais = g.name.trim().split(/\s+/).slice(0, 2).map(function(x){ return x[0] || ''; }).join('').toUpperCase();
     let faltaTxt = g.arrived < g.party ? ' · falta ' + (g.party - g.arrived) : '';
     let pessoaTxt = g.party === 1 ? 'pessoa' : 'pessoas';
-    let mesaFormatada = String(g.table).padStart(2, '0');
     let contadorHtml = g.party > 1
         ? '<div class="counter"><button onclick="changeArrived(' + g.id + ',-1)">−</button><b>' + g.arrived + '/' + g.party + '</b><button onclick="changeArrived(' + g.id + ',1)">+</button></div>'
         : '';
@@ -666,7 +985,7 @@ function guestCard(g){
         '<div class="guest-info">' +
             '<b>' + esc(g.name) + '</b>' +
             '<small>' + esc(g.category || 'Convidado') + ' · ' + g.party + ' ' + pessoaTxt + faltaTxt + '</small>' +
-            '<span class="mesa-tag">Mesa ' + mesaFormatada + '</span>' +
+            '<span class="mesa-tag">' + nomeMesa(g.table) + '</span>' +
             '<div class="guest-actions">' +
                 contadorHtml +
                 '<button class="btn ' + (arrived ? 'green' : 'gold') + '" onclick="markGuest(' + g.id + ')">' + (arrived ? '✓ Chegou' : 'Chegou') + '</button>' +
@@ -679,37 +998,83 @@ function guestCard(g){
     '</article>';
 }
 
-
-
-function showRoute(tableNumber,guestId){
-let pin=document.getElementById('mesa'+tableNumber);
-if(!pin){alert('A localização desta mesa não está marcada no mapa.');return;}
-setView('planta');
-document.querySelectorAll('.pin').forEach(p=>p.classList.remove('route-target'));
-pin.classList.add('route-target');
-let guest=guests.find(g=>g.id===guestId);
-let notice=$('routeNotice');
-notice.textContent=`LOCALIZAÇÃO: ${guest?guest.name+' — ':''}Mesa ${String(tableNumber).padStart(2,'0')}. A mesa está destacada no mapa.`;
-notice.classList.add('visible');
-setTimeout(()=>{$('view-planta').scrollIntoView({behavior:'smooth',block:'start'});},80);
+function showRoute(tableNumber, guestId){
+    let pin = document.getElementById('mesa' + tableNumber);
+    if (!pin) { alert('A localização desta mesa não está marcada no mapa.'); return; }
+    setView('planta');
+    document.querySelectorAll('.pin').forEach(function(p){ p.classList.remove('route-target'); });
+    pin.classList.add('route-target');
+    let guest = guests.find(function(g){ return g.id === guestId; });
+    let notice = $('routeNotice');
+    notice.textContent = 'LOCALIZAÇÃO: ' + (guest ? guest.name + ' — ' : '') + nomeMesa(tableNumber) + '. A mesa está destacada no mapa.';
+    notice.classList.add('visible');
+    setTimeout(function(){ $('view-planta').scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
 }
 
 function renderGuests(){
     let q = norm($('search').value);
     let list = guests.filter(function(g){
-        return norm(g.name + ' mesa ' + g.table + ' ' + g.category + ' ' + g.group).includes(q);
+        return norm(g.name + ' ' + nomeMesa(g.table) + ' mesa ' + g.table + ' ' + g.category + ' ' + g.group).includes(q);
     });
     $('guestResults').innerHTML = list.length + ' resultados · <button class="btn gold" style="padding:4px 10px;font-size:12px;margin-left:8px" onclick="addNewGuest()">+ Novo Convidado</button>';
     $('guestList').innerHTML = list.map(guestCard).join('') || '<div class="empty">Nenhum convidado encontrado.</div>';
+}
+
+function renderArrivals(){
+    $('arrivalList').innerHTML = arrivalLog.map(function(x){
+        let tipoMov = x.delta > 0 ? 'Entrada' : 'Saída';
+        let hora = new Date(x.time).toLocaleTimeString('pt-MZ', {hour:'2-digit', minute:'2-digit'});
+        return '<div class="guest-card">' +
+            '<div class="avatar" style="color:var(--green)">✓</div>' +
+            '<div class="guest-info">' +
+                '<b>' + esc(x.name) + '</b>' +
+                '<small>' + nomeMesa(x.table) + ' · ' + tipoMov + ' de ' + Math.abs(x.delta) + ' pessoa(s) · ' + hora + '</small>' +
+            '</div>' +
+        '</div>';
+    }).join('') || '<div class="empty">Ainda não existem chegadas registadas.</div>';
+}
+
+function openTable(n){
+    activeTable = n;
+    renderModal();
+    $('tableModal').classList.add('open');
+}
+
+function renderModal(){
+    let n = activeTable;
+    let s = tableStats(n);
+    let table = TABLES_CONFIG.find(function(t){ return t.number === n; });
+    let cap = table?.capacity || 0;
+    $('modalTitle').textContent = nomeMesa(n);
+    $('modalEyebrow').textContent = (table?.label || 'MESA') + ' · ' + cap + ' LUGARES';
+    $('mArrived').textContent = s.arrived;
+    $('mMissing').textContent = s.party - s.arrived;
+    $('mFree').textContent = Math.max(0, cap - s.party);
+    $('mInvites').textContent = s.complete + '/' + s.list.length;
+    let pending = s.list.filter(function(g){ return g.arrived < g.party; });
+    let done = s.list.filter(function(g){ return g.arrived >= g.party; });
+    $('modalPending').innerHTML = pending.map(modalGuest).join('') || '<p class="muted">Todos chegaram.</p>';
+    $('modalArrived').innerHTML = done.map(modalGuest).join('') || '<p class="muted">Ainda ninguém chegou.</p>';
+}
+
+function interpretarMesa(entrada){
+    if (!entrada) return NaN;
+    const limpo = String(entrada).trim().toUpperCase();
+    const mapaLetras = { 'A': 10, 'B': 6, 'C': 7, 'D': 14 };
+    if (mapaLetras[limpo]) return mapaLetras[limpo];
+    return parseInt(limpo, 10);
 }
 
 function addNewGuest(){
     const nome = prompt('Nome do novo convidado:');
     if (!nome || !nome.trim()) return;
 
-    const mesaStr = prompt('Número da Mesa (1 a 23):', '1');
-    const mesaNum = parseInt(mesaStr, 10);
-    if (!mesaNum || isNaN(mesaNum)) { alert('Número de mesa inválido.'); return; }
+    const mesaStr = prompt('Número ou Letra da Mesa (ex: 1 a 19, ou A, B, C, D):', '1');
+    const mesaNum = interpretarMesa(mesaStr);
+    if (!mesaNum || isNaN(mesaNum)) {
+        alert('Mesa inválida! Digite um número (1 a 19) ou uma letra (A, B, C ou D).');
+        return;
+    }
 
     const pessoasStr = prompt('Quantas pessoas neste convite?', '1');
     const pessoas = Math.max(1, parseInt(pessoasStr, 10) || 1);
@@ -732,18 +1097,22 @@ function addNewGuest(){
     });
 
     refresh();
-    alert(nome.trim() + ' foi adicionado à Mesa ' + String(mesaNum).padStart(2, '0') + '!');
+    alert(nome.trim() + ' foi adicionado à ' + nomeMesa(mesaNum) + '!');
 }
 
 function changeGuestTable(id){
     const g = guests.find(function(x){ return x.id === id; });
     if (!g) return;
 
-    const novaMesaStr = prompt('Mover "' + g.name + '" (atualmente na Mesa ' + g.table + ') para qual número de mesa?', g.table);
+    const mesaAtualTexto = nomeMesa(g.table).replace('Mesa ', '');
+    const novaMesaStr = prompt('Mover "' + g.name + '" (atualmente na ' + nomeMesa(g.table) + ') para qual mesa? (1 a 19, ou A, B, C, D)', mesaAtualTexto);
     if (novaMesaStr === null) return;
 
-    const novaMesa = parseInt(novaMesaStr, 10);
-    if (!novaMesa || isNaN(novaMesa)) { alert('Número de mesa inválido.'); return; }
+    const novaMesa = interpretarMesa(novaMesaStr);
+    if (!novaMesa || isNaN(novaMesa)) {
+        alert('Mesa inválida! Digite um número (1 a 19) ou uma letra (A, B, C ou D).');
+        return;
+    }
 
     let mesaObj = TABLES_CONFIG.find(function(t){ return t.number === novaMesa; });
     if (!mesaObj) {
@@ -755,8 +1124,9 @@ function changeGuestTable(id){
     g.category = mesaObj.label || g.category;
 
     refresh();
-    alert(g.name + ' foi transferido para a Mesa ' + String(novaMesa).padStart(2, '0') + '!');
+    alert(g.name + ' foi transferido para a ' + nomeMesa(novaMesa) + '!');
 }
+
 function deleteGuest(id){
     const g = guests.find(function(x){ return x.id === id; });
     if (!g) return;
