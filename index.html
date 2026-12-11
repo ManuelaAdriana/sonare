@@ -498,7 +498,7 @@ function save(){
     .finally(() => { gravandoNoBanco = false; });
 }
 
-setInterval(sincronizarComNuvem, 5000);
+setInterval(sincronizarComNuvem, 15000);
 
 function tableGuests(n){
     return guests.filter(function(g){ return g.table === n; });
