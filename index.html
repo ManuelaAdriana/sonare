@@ -152,7 +152,45 @@ body{padding:12px 9px 40px}
 .map-wrapper .pin.vertical { min-width: 24px; min-height: 44px; }
 .map-wrapper .pin:hover, .map-wrapper .pin:active { background: rgba(230, 189, 115, 0.35); border-color: var(--gold); }
 .map-wrapper .pin-presence-badge { pointer-events: none !important; }
-</style>
+    .map-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+.map-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+}
+.map-wrapper .pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 30 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    width: 6.2%;
+    height: 11.5%;
+    min-width: unset;
+    min-height: unset;
+    padding: 0;
+    background: rgba(230, 189, 115, 0.14);
+    border: 1px dashed rgba(230, 189, 115, 0.55);
+    border-radius: 8px;
+}
+/* Mesas curvas em "S" (A, B, C, D) são mais altas */
+.map-wrapper .pin.snake {
+    width: 5.5%;
+    height: 24%;
+    border-radius: 16px;
+}
+.map-wrapper .pin:hover,
+.map-wrapper .pin:active {
+    background: rgba(230, 189, 115, 0.38);
+    border: 2px solid var(--gold);
+}
+.map-wrapper .pin-presence-badge {
+    pointer-events: none !important;
+}
 
 </style>
 </head>
@@ -217,14 +255,14 @@ body{padding:12px 9px 40px}
             <button class="pin rectangular" id="mesa9" style="left:76.5%;top:29.5%" aria-label="Mesa 9"></button>
 
             <!-- Área Central + As 4 Mesas em "S" (A=10, B=6, C=7, D=14) -->
-            <button class="pin rectangular" id="mesa10" style="left:23.2%;top:49.5%" aria-label="Mesa A"></button>
-            <button class="pin rectangular" id="mesa8" style="left:30.2%;top:46.8%" aria-label="Mesa 8"></button>
-            <button class="pin rectangular" id="mesa11" style="left:31.8%;top:59.5%" aria-label="Mesa 11"></button>
-            <button class="pin rectangular" id="mesa6" style="left:41.8%;top:51.5%" aria-label="Mesa B"></button>
+            <button class="pin snake" id="mesa10" style="left:22.8%;top:51.5%" aria-label="Mesa A"></button>
+            <button class="pin rectangular" id="mesa8" style="left:30.0%;top:46.8%" aria-label="Mesa 8"></button>
+            <button class="pin rectangular" id="mesa11" style="left:32.0%;top:60.0%" aria-label="Mesa 11"></button>
+            <button class="pin snake" id="mesa6" style="left:41.8%;top:53.0%" aria-label="Mesa B"></button>
 
-            <button class="pin rectangular" id="mesa7" style="left:65.2%;top:50.0%" aria-label="Mesa C"></button>
-            <button class="pin rectangular" id="mesa17" style="left:73.8%;top:57.5%" aria-label="Mesa 17"></button>
-            <button class="pin rectangular" id="mesa14" style="left:81.8%;top:55.5%" aria-label="Mesa D"></button>
+            <button class="pin snake" id="mesa7" style="left:64.5%;top:52.0%" aria-label="Mesa C"></button>
+            <button class="pin rectangular" id="mesa17" style="left:74.0%;top:58.0%" aria-label="Mesa 17"></button>
+            <button class="pin snake" id="mesa14" style="left:81.5%;top:57.0%" aria-label="Mesa D"></button>
 
             <!-- Fileira Inferior -->
             <button class="pin rectangular" id="mesa15" style="left:14.2%;top:75.5%" aria-label="Mesa 15"></button>
