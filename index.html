@@ -188,7 +188,7 @@ body{padding:12px 9px 40px}
 <div class="map-panel">
 <div id="routeNotice" class="route-notice"></div>
 <div class="map-wrapper">
-<img src="ACJ'1.jpeg" class="map-image" alt="Planta de distribuição das mesas Carla e Heraldo">
+<img src="planta.jpeg" class="map-image" alt="Planta de distribuição das mesas Carla e Heraldo">
 
 <button class="pin rectangular" id="mesa1" style="left:35.8%;top:38.4%" aria-label="Mesa 1"></button>
 <button class="pin rectangular" id="mesa2" style="left:22.9%;top:35.7%" aria-label="Mesa 2"></button>
@@ -218,25 +218,22 @@ body{padding:12px 9px 40px}
 </section>
 
 <section id="view-mesas" class="view">
-<div class="section-title">
-<h3>GESTÃO DE MESAS</h3>
-<span id="tableResults" class="muted">23 mesas</span>
-</div>
+    <div class="section-title">
+        <h3>GESTÃO DE MESAS</h3>
+        <span id="tableResults" class="muted">23 mesas</span>
+    </div>
 
-<!-- PESQUISA EXCLUSIVA DAS MESAS -->
-<input
-type="search"
-id="tableSearch"
-class="search"
-placeholder="⌕ Pesquisar mesa pelo número ou nome..."
-autocomplete="off"
->
-<button class="filter active" data-filter="all">Todas</button>
-<button class="filter" data-filter="pending">Por completar</button>
-<button class="filter" data-filter="done">Completas</button>
-</div>
-<div id="tablesGrid" class="grid"></div>
+    <input type="search" id="tableSearch" class="search" placeholder="⌕ Pesquisar mesa pelo número ou nome..." autocomplete="off">
+
+    <div class="filters">
+        <button class="filter active" data-filter="all">Todas</button>
+        <button class="filter" data-filter="pending">Por completar</button>
+        <button class="filter" data-filter="done">Completas</button>
+    </div>
+
+    <div id="tablesGrid" class="grid"></div>
 </section>
+
 
 <section id="view-convidados" class="view">
 <div class="section-title"><h3>LISTA DE CONVIDADOS</h3><span id="guestResults" class="muted"></span></div>
@@ -281,6 +278,8 @@ const JSONBIN_ID  = '6b12f06c9ae09061bb97e6aa';
 const JSONBIN_KEY = '$2a$10$wCnJCM/zM7DqDb8hP4RiHuU4z7xSaxqM0gYU6LmDCU2YM4ZymYHbu';
 const JSONBIN_URL = 'https://' + 'api.jsonbin.io' + '/v3/b/' + JSONBIN_ID;
 let gravandoNoBanco = false;
+
+    const $=id=>document.getElementById(id);
 
 async function unlockSite(event){
     event.preventDefault();
@@ -335,7 +334,9 @@ const TABLES_CONFIG = [
 {number:23,capacity:10,label:"Fallingwater"}
 ];
 
-const GUEST_GROUPS = [
+
+
+  const GUEST_GROUPS = [
 {name:"Heraldo · Taj Mahal",table:1,category:"Família Heraldo",names:[{name:"MUCOBORA E CARMINZE",party:2},{name:"AUGUSTO PAULINO E ESPOSA",party:2},{name:"BRASÃO MAZULA E ESPOSA",party:2},{name:"JOSÉ PRAYANKAH E ESPOSA",party:2},{name:"JOSÉ CARRILHO E ESPOSA",party:2}]},
 {name:"Heraldo · Panteão de Roma",table:4,category:"Família Heraldo",names:[{name:"PAULO FUMANE E ESPOSA",party:2},{name:"BEATRIZ BUCHILLI E ESPOSO",party:2},{name:"ELISA VIEIRA",party:1},{name:"LUCIA RIBEIRO",party:1},{name:"JOÃO MACARINGUE E ESPOSA",party:2},{name:"JÚLIO NUNES E ESPOSA",party:2}]},
 {name:"Heraldo · Torre Eiffel",table:17,category:"Família Heraldo",names:[{name:"EDUARDO ALEXANDRE E ESPOSA",party:2},{name:"ROGÉRIO UTHUI E ESPOSA",party:2},{name:"STELLA MENDONÇA E ESPOS0",party:2},{name:"DANILO NANLÁ E ESPOSA",party:2},{name:"GERALDO SOTOMANE E ESPOSA",party:2}]},
@@ -368,7 +369,7 @@ let activeTable=null;
 let currentFilter='all';
 let activeView='planta';
 
-const $=id=>document.getElementById(id);
+
 
 function norm(s){
 return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
@@ -392,114 +393,6 @@ function aplicarDadosSalvos(saved){
             });
         });
     });
-
-    TABLES_CONFIG.forEach(t => {
-        let total = guests.filter(g => g.table === t.number).length;
-        if (total > t.capacity) t.capacity = total;
-    });
-
-    if (saved && Array.isArray(saved.guests)) {
-        let previousByName = new Map();
-        saved.guests.forEach(g => {
-            if (g && typeof g.name === "string") previousByName.set(norm(g.name), g);
-        });
-        guests.forEach(g => {
-            let old = previousByName.get(norm(g.name));
-            if (old) {
-                g.party = Math.max(1, Number(old.party) || 1);
-                g.arrived = Math.min(g.party, Math.max(0, Number(old.arrived) || 0));
-            }
-        });
-        arrivalLog = Array.isArray(saved.log) ? saved.log : [];
-    }
-}
-
-function initData(){
-    let localSaved = null;
-    try { localSaved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) {}
-    aplicarDadosSalvos(localSaved);
-    sincronizarComNuvem();
-}
-
-async function sincronizarComNuvem(){
-    if (gravandoNoBanco) return;
-    try {
-        const res = await fetch(`${JSONBIN_URL}/latest`, {
-            headers: { 'X-Master-Key': JSONBIN_KEY },
-            cache: 'no-store'
-        });
-        if (!res.ok) return;
-        const json = await res.json();
-        const dbSaved = json.record;
-
-        if (dbSaved && Array.isArray(dbSaved.guests) && dbSaved.guests.length > 0) {
-            const estadoAtual = JSON.stringify({ guests, log: arrivalLog });
-            const estadoNovo  = JSON.stringify({ guests: dbSaved.guests, log: dbSaved.log || [] });
-
-            if (estadoAtual !== estadoNovo) {
-                localStorage.setItem(KEY, estadoNovo);
-                aplicarDadosSalvos(dbSaved);
-                metrics();
-                renderTables();
-                renderGuests();
-                renderArrivals();
-                if (activeTable !== null) renderModal();
-            }
-        } else if (guests.length > 0) {
-            save();
-        }
-    } catch (e) {
-        console.warn('A aguardar ligação à nuvem...', e);
-    }
-}
-
-function save(){
-    const payloadObj = {
-        senha_sistema: 'ACJ2026',
-        guests: guests,
-        log: arrivalLog
-    };
-    const payloadLocal = JSON.stringify({ guests, log: arrivalLog });
-    try { localStorage.setItem(KEY, payloadLocal); } catch(e) {}
-
-    gravandoNoBanco = true;
-    fetch(JSONBIN_URL, {
-        method: 'PUT',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-Master-Key': JSONBIN_KEY
-        },
-        body: JSON.stringify(payloadObj)
-    })
-    .catch(err => console.error('Erro ao gravar no JSONBin:', err))
-    .finally(() => { gravandoNoBanco = false; });
-}
-
-setInterval(sincronizarComNuvem, 5000);
-
-function tableGuests(n){return guests.filter(g=>g.table===n)}
-
-function tableStats(n){
-let a=tableGuests(n);
-return{
-list:a,
-party:a.reduce((s,g)=>s+g.party,0),
-arrived:a.reduce((s,g)=>s+g.arrived,0),
-complete:a.filter(g=>g.arrived>=g.party).length
-};
-}
-
-function totalParty(){return guests.reduce((s,g)=>s+g.party,0)}
-function totalArrived(){return guests.reduce((s,g)=>s+g.arrived,0)}
-
-function metrics(){
-let total=totalParty();
-let arr=totalArrived();
-let missing=total-arr;
-$('percent').textContent=(total?Math.round(arr/total*100):0)+'%';
-$('arrivedTotal').textContent=arr;
-$('totalPeople').textContent=total;
-$('missingTotal').textContent=missing;
 
 let complete=guests.filter(g=>g.arrived>=g.party).length;
 $('completeInvites').textContent=complete+'/'+guests.length;
@@ -610,27 +503,44 @@ $('tablesGrid').innerHTML=filtered.length
 }
 
 function esc(s){
-return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    return String(s).replace(/[&<>"']/g, function(c){
+        return ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        })[c];
+    });
 }
 
 function guestCard(g){
-let arrived=g.arrived>=g.party;
-return `
-<article class="guest-card ${arrived?'arrived':''}">
-<div class="avatar">${g.name.trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()}</div>
-<div class="guest-info">
-<b>${esc(g.name)}</b>
-<small>${esc(g.category||'Convidado')} · ${g.party} ${g.party===1?'pessoa':'pessoas'} ${g.arrived<g.party?` · falta ${g.party-g.arrived}`:''}</small>
-<span class="mesa-tag">Mesa ${String(g.table).padStart(2,'0')}</span>
-<div class="guest-actions">
-${g.party>1?`<div class="counter"><button onclick="changeArrived(${g.id},-1)">−</button><b>${g.arrived}/${g.party}</b><button onclick="changeArrived(${g.id},1)">+</button></div>`:''}
-<button class="btn ${arrived?'green':'gold'}" onclick="markGuest(${g.id})">${arrived?'✓ Chegou':'Chegou'}</button>
-<button class="btn dark" onclick="openTable(${g.table})">Mesa</button>
-<button class="btn route" onclick="showRoute(${g.table},${g.id})">↗ Ver caminho</button>
-</div>
-</div>
-</article>`;
+    let arrived = g.arrived >= g.party;
+    let iniciais = g.name.trim().split(/\s+/).slice(0, 2).map(function(x){ return x[0] || ''; }).join('').toUpperCase();
+    let faltaTxt = g.arrived < g.party ? ' · falta ' + (g.party - g.arrived) : '';
+    let pessoaTxt = g.party === 1 ? 'pessoa' : 'pessoas';
+    let mesaFormatada = String(g.table).padStart(2, '0');
+    let contadorHtml = g.party > 1
+        ? '<div class="counter"><button onclick="changeArrived(' + g.id + ',-1)">−</button><b>' + g.arrived + '/' + g.party + '</b><button onclick="changeArrived(' + g.id + ',1)">+</button></div>'
+        : '';
+
+    return '<article class="guest-card ' + (arrived ? 'arrived' : '') + '">' +
+        '<div class="avatar">' + iniciais + '</div>' +
+        '<div class="guest-info">' +
+            '<b>' + esc(g.name) + '</b>' +
+            '<small>' + esc(g.category || 'Convidado') + ' · ' + g.party + ' ' + pessoaTxt + faltaTxt + '</small>' +
+            '<span class="mesa-tag">Mesa ' + mesaFormatada + '</span>' +
+            '<div class="guest-actions">' +
+                contadorHtml +
+                '<button class="btn ' + (arrived ? 'green' : 'gold') + '" onclick="markGuest(' + g.id + ')">' + (arrived ? '✓ Chegou' : 'Chegou') + '</button>' +
+                '<button class="btn dark" onclick="openTable(' + g.table + ')">Mesa</button>' +
+                '<button class="btn dark" onclick="changeGuestTable(' + g.id + ')">⇄ Mudar</button>' +
+                '<button class="btn route" onclick="showRoute(' + g.table + ',' + g.id + ')">↗ Ver caminho</button>' +
+            '</div>' +
+        '</div>' +
+    '</article>';
 }
+
 
 function showRoute(tableNumber,guestId){
 let pin=document.getElementById('mesa'+tableNumber);
@@ -646,11 +556,69 @@ setTimeout(()=>{$('view-planta').scrollIntoView({behavior:'smooth',block:'start'
 }
 
 function renderGuests(){
-let q=norm($('search').value);
-let list=guests.filter(g=>norm(g.name+' mesa '+g.table+' '+g.category+' '+g.group).includes(q));
-$('guestResults').textContent=list.length+' resultados';
-$('guestList').innerHTML=list.map(guestCard).join('')||'<div class="empty">Nenhum convidado encontrado.</div>';
+    let q = norm($('search').value);
+    let list = guests.filter(function(g){
+        return norm(g.name + ' mesa ' + g.table + ' ' + g.category + ' ' + g.group).includes(q);
+    });
+    $('guestResults').innerHTML = list.length + ' resultados · <button class="btn gold" style="padding:4px 10px;font-size:12px;margin-left:8px" onclick="addNewGuest()">+ Novo Convidado</button>';
+    $('guestList').innerHTML = list.map(guestCard).join('') || '<div class="empty">Nenhum convidado encontrado.</div>';
 }
+
+function addNewGuest(){
+    const nome = prompt('Nome do novo convidado:');
+    if (!nome || !nome.trim()) return;
+
+    const mesaStr = prompt('Número da Mesa (1 a 23):', '1');
+    const mesaNum = parseInt(mesaStr, 10);
+    if (!mesaNum || isNaN(mesaNum)) { alert('Número de mesa inválido.'); return; }
+
+    const pessoasStr = prompt('Quantas pessoas neste convite?', '1');
+    const pessoas = Math.max(1, parseInt(pessoasStr, 10) || 1);
+
+    let mesaObj = TABLES_CONFIG.find(function(t){ return t.number === mesaNum; });
+    if (!mesaObj) {
+        mesaObj = { number: mesaNum, capacity: Math.max(10, pessoas), label: 'Mesa Extra' };
+        TABLES_CONFIG.push(mesaObj);
+    }
+
+    const novoId = guests.length > 0 ? Math.max.apply(null, guests.map(function(g){ return g.id; })) + 1 : 0;
+    guests.push({
+        id: novoId,
+        name: nome.trim(),
+        table: mesaNum,
+        category: mesaObj.label || 'Convidado Extra',
+        group: 'Extra',
+        party: pessoas,
+        arrived: 0
+    });
+
+    refresh();
+    alert(nome.trim() + ' foi adicionado à Mesa ' + String(mesaNum).padStart(2, '0') + '!');
+}
+
+function changeGuestTable(id){
+    const g = guests.find(function(x){ return x.id === id; });
+    if (!g) return;
+
+    const novaMesaStr = prompt('Mover "' + g.name + '" (atualmente na Mesa ' + g.table + ') para qual número de mesa?', g.table);
+    if (novaMesaStr === null) return;
+
+    const novaMesa = parseInt(novaMesaStr, 10);
+    if (!novaMesa || isNaN(novaMesa)) { alert('Número de mesa inválido.'); return; }
+
+    let mesaObj = TABLES_CONFIG.find(function(t){ return t.number === novaMesa; });
+    if (!mesaObj) {
+        mesaObj = { number: novaMesa, capacity: Math.max(10, g.party), label: 'Mesa Extra' };
+        TABLES_CONFIG.push(mesaObj);
+    }
+
+    g.table = novaMesa;
+    g.category = mesaObj.label || g.category;
+
+    refresh();
+    alert(g.name + ' foi transferido para a Mesa ' + String(novaMesa).padStart(2, '0') + '!');
+}
+
 
 function logArrival(g,delta){
 arrivalLog.unshift({name:g.name,table:g.table,delta,time:new Date().toISOString()});
@@ -791,30 +759,27 @@ pin.style.cursor='pointer';
 }
 
 function restoreEverything(){
-const confirmation=confirm(
-"TEM A CERTEZA QUE DESEJA RESTAURAR TUDO?\n\n"+
-"Esta ação irá:\n"+
-"• Repor todos os convidados como não chegados.\n"+
-"• Restaurar cada convite para 1 pessoa.\n"+
-"• Apagar o histórico de chegadas.\n"+
-"• Limpar os dados guardados no navegador.\n\n"+
-"A distribuição das mesas será mantida."
-);
-if(!confirmation)return;
+    const confirmation = confirm(
+        "TEM A CERTEZA QUE DESEJA RESTAURAR TUDO?\n\n" +
+        "Esta ação irá:\n" +
+        "• Repor todos os convidados como não chegados.\n" +
+        "• Restaurar os convites originais (casais voltam a 2 pessoas).\n" +
+        "• Apagar o histórico de chegadas.\n" +
+        "• Limpar os dados guardados na nuvem.\n\n" +
+        "A distribuição original das mesas será mantida."
+    );
+    if (!confirmation) return;
 
-guests.forEach(g=>{
-g.party=1;
-g.arrived=0;
-});
-arrivalLog=[];
-localStorage.removeItem(KEY);
-closeModal();
-document.querySelectorAll('.pin').forEach(pin=>pin.classList.remove('route-target','active'));
-$('routeNotice').classList.remove('visible');
-$('routeNotice').textContent='';
-refresh();
-alert("O sistema ACJ foi restaurado com sucesso!");
+    localStorage.removeItem(KEY);
+    aplicarDadosSalvos(null); // Recarrega a lista limpa original com os party: 2 preservados
+    closeModal();
+    document.querySelectorAll('.pin').forEach(pin => pin.classList.remove('route-target', 'active'));
+    $('routeNotice').classList.remove('visible');
+    $('routeNotice').textContent = '';
+    refresh();
+    alert("O sistema ACJ foi restaurado com sucesso!");
 }
+
 
 initData();
 metrics();
