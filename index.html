@@ -672,11 +672,13 @@ function guestCard(g){
                 '<button class="btn ' + (arrived ? 'green' : 'gold') + '" onclick="markGuest(' + g.id + ')">' + (arrived ? '✓ Chegou' : 'Chegou') + '</button>' +
                 '<button class="btn dark" onclick="openTable(' + g.table + ')">Mesa</button>' +
                 '<button class="btn dark" onclick="changeGuestTable(' + g.id + ')">⇄ Mudar</button>' +
+                '<button class="btn dark" style="color:var(--red);border-color:#5a2a2a" onclick="deleteGuest(' + g.id + ')">🗑️ Apagar</button>' +
                 '<button class="btn route" onclick="showRoute(' + g.table + ',' + g.id + ')">↗ Ver caminho</button>' +
             '</div>' +
         '</div>' +
     '</article>';
 }
+
 
 
 function showRoute(tableNumber,guestId){
@@ -754,6 +756,17 @@ function changeGuestTable(id){
 
     refresh();
     alert(g.name + ' foi transferido para a Mesa ' + String(novaMesa).padStart(2, '0') + '!');
+}
+function deleteGuest(id){
+    const g = guests.find(function(x){ return x.id === id; });
+    if (!g) return;
+
+    const confirmar = confirm('Tem a certeza que deseja APAGAR "' + g.name + '" (Mesa ' + String(g.table).padStart(2, '0') + ') da lista?');
+    if (!confirmar) return;
+
+    guests = guests.filter(function(x){ return x.id !== id; });
+    refresh(); // Grava a remoção no JSONBin e atualiza todos os contadores
+    alert('"' + g.name + '" foi removido da lista!');
 }
 
 
