@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SONARE — Gestão de Convidados</title>
+<title>ACJ — Gestão de Convidados</title>
 
 <style>
 :root{
@@ -142,8 +142,8 @@ body{padding:12px 9px 40px}
 
 <div class="lock-screen" id="lockScreen">
 <div class="lock-box">
-<div class="lock-logo">S</div>
-<h2>SONARE</h2>
+<div class="lock-logo">ACJ</div>
+<h2>ACJ</h2>
 <p>SISTEMA DE GESTÃO DE CONVIDADOS<br>Introduza a senha para continuar.</p>
 <form onsubmit="unlockSite(event)">
 <input type="password" id="lockPassword" placeholder="Introduza a senha" autocomplete="current-password" required>
@@ -156,8 +156,8 @@ body{padding:12px 9px 40px}
 <div class="app">
 <header class="top">
 <div class="brand">
-<div class="logo">S</div>
-<div><h1>SONARE</h1><small>GESTÃO · PROTOCOLO · CHECK-IN</small></div>
+<div class="logo">CH</div>
+<div><h1>Carla & Heraldo</h1><small>GESTÃO · PROTOCOLO · CHECK-IN</small></div>
 </div>
 <div class="live">● Ao vivo</div>
 </header>
@@ -174,7 +174,7 @@ body{padding:12px 9px 40px}
 </div>
 </section>
 
-<input id="search" class="search" placeholder="⌕ Nome, acompanhante ou nº da mesa" autocomplete="off">
+<input id="search" class="search" placeholder="⌕ Pesquisar convidado, acompanhante ou mesa..." autocomplete="off">
 
 <nav class="tabs">
 <button class="tab active" data-view="planta">▤<span>Planta</span></button>
@@ -188,41 +188,49 @@ body{padding:12px 9px 40px}
 <div class="map-panel">
 <div id="routeNotice" class="route-notice"></div>
 <div class="map-wrapper">
-<img src="img'5.jpeg" class="map-image" alt="Mapa do salão">
+<img src="ACJ'1.jpeg" class="map-image" alt="Planta de distribuição das mesas Carla e Heraldo">
 
-<!-- POSIÇÕES ATUALIZADAS: MESA 3 E MESA 7 TROCADAS -->
-<button class="pin round" id="mesa1" style="left:36.5%;top:32%"></button>
-<button class="pin rectangular" id="mesa2" style="left:43.75%;top:32.5%"></button>
-<button class="pin round" id="mesa3" style="left:43.75%;top:73.75%"></button>
-<button class="pin rectangular" id="mesa4" style="left:43.75%;top:50%"></button>
-<button class="pin round" id="mesa5" style="left:36.5%;top:61.9%"></button>
-<button class="pin round" id="mesa6" style="left:35.6%;top:76.9%"></button>
-<button class="pin rectangular" id="mesa7" style="left:36.5%;top:46.9%"></button>
-<button class="pin round" id="mesa8" style="left:71.9%;top:33.1%"></button>
-<button class="pin round" id="mesa9" style="left:71.9%;top:48.1%"></button>
-<button class="pin round" id="mesa10" style="left:72.4%;top:65%"></button>
-
-<!-- POSIÇÕES ATUALIZADAS: MESA 11 E MESA 13 TROCADAS -->
-<button class="pin round" id="mesa11" style="left:78.75%;top:56%"></button>
-<button class="pin rectangular" id="mesa12" style="left:78.75%;top:35.9%"></button>
-<button class="pin rectangular" id="mesa13" style="left:73.1%;top:78.75%"></button>
-
-<button class="pin rectangular" id="mesa14" style="left:80.6%;top:74.75%"></button>
-<button class="pin round" id="mesa15" style="left:85.55%;top:28.9%"></button>
-<button class="pin round" id="mesa16" style="left:86.25%;top:43%"></button>
-<button class="pin round" id="mesa17" style="left:85.94%;top:58.25%"></button>
-<button class="pin round" id="mesa18" style="left:87.5%;top:74.75%"></button>
-<button class="pin rectangular" id="mesa19" style="left:92.2%;top:30%"></button>
-<button class="pin rectangular" id="mesa20" style="left:92.5%;top:44.25%"></button>
-<button class="pin rectangular" id="mesa21" style="left:92.5%;top:59.1%"></button>
-<button class="pin rectangular" id="mesa22" style="left:93.1%;top:73.75%"></button>
+<button class="pin rectangular" id="mesa1" style="left:35.8%;top:38.4%" aria-label="Mesa 1"></button>
+<button class="pin rectangular" id="mesa2" style="left:22.9%;top:35.7%" aria-label="Mesa 2"></button>
+<button class="pin vertical" id="mesa3" style="left:11.3%;top:40.2%" aria-label="Mesa 3"></button>
+<button class="pin rectangular" id="mesa4" style="left:35.9%;top:53.8%" aria-label="Mesa 4"></button>
+<button class="pin rectangular" id="mesa5" style="left:22.9%;top:48.8%" aria-label="Mesa 5"></button>
+<button class="pin rectangular" id="mesa6" style="left:35.9%;top:66.1%" aria-label="Mesa 6"></button>
+<button class="pin rectangular" id="mesa7" style="left:22.9%;top:61.5%" aria-label="Mesa 7"></button>
+<button class="pin rectangular" id="mesa8" style="left:35.9%;top:77.6%" aria-label="Mesa 8"></button>
+<button class="pin rectangular" id="mesa9" style="left:22.9%;top:73.3%" aria-label="Mesa 9"></button>
+<button class="pin rectangular" id="mesa10" style="left:23%;top:86%" aria-label="Mesa 10"></button>
+<button class="pin vertical" id="mesa11" style="left:11.3%;top:81%" aria-label="Mesa 11"></button>
+<button class="pin rectangular" id="mesa12" style="left:65.6%;top:35.7%" aria-label="Mesa 12"></button>
+<button class="pin rectangular" id="mesa13" style="left:78.8%;top:35.7%" aria-label="Mesa 13"></button>
+<button class="pin vertical" id="mesa14" style="left:89.4%;top:38.6%" aria-label="Mesa 14"></button>
+<button class="pin rectangular" id="mesa15" style="left:65.6%;top:47.5%" aria-label="Mesa 15"></button>
+<button class="pin rectangular" id="mesa16" style="left:78.8%;top:48.8%" aria-label="Mesa 16"></button>
+<button class="pin rectangular" id="mesa17" style="left:65.6%;top:58.8%" aria-label="Mesa 17"></button>
+<button class="pin rectangular" id="mesa18" style="left:78.8%;top:61%" aria-label="Mesa 18"></button>
+<button class="pin rectangular" id="mesa19" style="left:65.6%;top:70.6%" aria-label="Mesa 19"></button>
+<button class="pin rectangular" id="mesa20" style="left:78.8%;top:70.6%" aria-label="Mesa 20"></button>
+<button class="pin rectangular" id="mesa21" style="left:65.6%;top:84.2%" aria-label="Mesa 21"></button>
+<button class="pin rectangular" id="mesa22" style="left:78.8%;top:85.1%" aria-label="Mesa 22"></button>
+<button class="pin vertical" id="mesa23" style="left:89.8%;top:81.2%" aria-label="Mesa 23"></button>
 </div>
 </div>
 </section>
 
 <section id="view-mesas" class="view">
-<input type="search" id="tableSearch" class="search" placeholder="⌕ Pesquisar mesa: número ou categoria..." autocomplete="off">
-<div class="filters">
+<div class="section-title">
+<h3>GESTÃO DE MESAS</h3>
+<span id="tableResults" class="muted">23 mesas</span>
+</div>
+
+<!-- PESQUISA EXCLUSIVA DAS MESAS -->
+<input
+type="search"
+id="tableSearch"
+class="search"
+placeholder="⌕ Pesquisar mesa pelo número ou nome..."
+autocomplete="off"
+>
 <button class="filter active" data-filter="all">Todas</button>
 <button class="filter" data-filter="pending">Por completar</button>
 <button class="filter" data-filter="done">Completas</button>
@@ -302,56 +310,58 @@ async function unlockSite(event){
 
 
 const TABLES_CONFIG = [
-{number:1,capacity:8,priority:true,label:"Avós da noiva"},
-{number:2,capacity:8,priority:true,label:"Pais dos noivos"},
-{number:3,capacity:8,priority:false,label:"Primos da noiva"},
-{number:4,capacity:8,priority:true,label:"Tios da noiva"},
-{number:5,capacity:8,priority:true,label:"Tios da noiva"},
-{number:6,capacity:8,priority:false,label:"Irmãos dos noivos"},
-{number:7,capacity:9,priority:true,label:"Tios do noivo"},
-{number:8,capacity:9,priority:true,label:"Avós do noivo"},
-{number:9,capacity:8,priority:true,label:"Tios do noivo"},
-{number:10,capacity:8,priority:true,label:"Tios do noivo"},
-{number:11,capacity:8,priority:true,label:"Tios do noivo"},
-{number:12,capacity:8,priority:true,label:"Tios do noivo"},
-{number:13,capacity:8,priority:false,label:"Primos da noiva"},
-{number:14,capacity:10,priority:false,label:"Primos e familiares"},
-{number:15,capacity:8,priority:false,label:"Primos do noivo"},
-{number:16,capacity:8,priority:false,label:"Primos do noivo"},
-{number:17,capacity:8,priority:false,label:"Primos do noivo"},
-{number:18,capacity:8,priority:false,label:"Amigos dos noivos"},
-{number:19,capacity:9,priority:false,label:"Amigos dos noivos"},
-{number:20,capacity:8,priority:false,label:"Adolescentes"},
-{number:21,capacity:9,priority:false,label:"Adolescentes"},
-{number:22,capacity:5,priority:false,label:"Crianças"}
+{number:1,capacity:10,label:"Taj Mahal"},
+{number:2,capacity:10,label:"Hagia Sophia"},
+{number:3,capacity:10,label:"Pavilhão de Barcelona"},
+{number:4,capacity:10,label:"Panteão de Roma"},
+{number:5,capacity:10,label:"Catedral de Notre-Dame"},
+{number:6,capacity:10,label:"Museu Guggenheim"},
+{number:7,capacity:10,label:"Ponte de Brooklyn"},
+{number:8,capacity:10,label:"Casa Dançante"},
+{number:9,capacity:10,label:"Sagrada Família"},
+{number:10,capacity:10,label:"Torre de Pisa"},
+{number:11,capacity:10,label:"Ópera de Sydney"},
+{number:12,capacity:10,label:"Partenon de Atenas"},
+{number:13,capacity:10,label:"Viaduto de Millau"},
+{number:14,capacity:10,label:"Empire State Building"},
+{number:15,capacity:10,label:"Arco do Triunfo"},
+{number:16,capacity:10,label:"Villa Savoye"},
+{number:17,capacity:10,label:"Torre Eiffel"},
+{number:18,capacity:10,label:"Coliseu de Roma"},
+{number:19,capacity:10,label:"Pirâmide de Gizé"},
+{number:20,capacity:10,label:"Basílica de São Pedro"},
+{number:21,capacity:10,label:"Centro Pompidou"},
+{number:22,capacity:10,label:"Burj Khalifa"},
+{number:23,capacity:10,label:"Fallingwater"}
 ];
 
 const GUEST_GROUPS = [
-{name:"Ernesto",table:2,category:"Pais dos noivos",names:["Ricardina","Cremildo","Puresa","Manuel Mahumane","Rindau","Mafalta","T. Joel","Dulce"]},
-{name:"Raquel",table:6,category:"Irmãos dos noivos",names:["Bruno","Janete","Ofelia","Domingos","Nelson","Flor","Melucha"]},
-{name:"Ricardina",table:8,category:"Avós do noivo",names:["Inacio","Lola","Artur","Ninita","Belesa","Humberto","Gina","Herculano","Remelia"]},
-{name:"Cremildo",table:1,category:"Avós da noiva",names:["Virginea","Laurinda","A. Delfina","T. Alda","Felizarda","Lina","Mariazinha","Lidia"]},
-{name:"Kamala",table:4,category:"Tios da noiva",names:["T. Carlitos","Custodia","Ezequiel","Arcelia","Julio","Mindinha","Ercilia"]},
-{name:"Kyara",table:5,category:"Tios da noiva",names:["Gaspar","Penitencia","Sertorio","Benilde","Mario","Suzana","Hosta","Mapatsi"]},
-{name:"Porto",table:3,category:"Primos da noiva",names:["Martinha","Dercio","Rosa","Raquel","Paulino","Maimuna","Wazi","Cacilda"]},
-{name:"Benfica",table:13,category:"Primos da noiva",names:["Ernesto","Quiteria","Julinho","Celio","Celeste","Elias","Celma"]},
-{name:"Sporting",table:9,category:"Tios do noivo",names:["Noemia","Aurora","Cire","Telma","Stefan","Fina","Julia","Ademar"]},
-{name:"Maxaquene",table:14,category:"Tios do noivo",names:["Kikito","Odete","Ivandro","Sandra","Tucha","Tucano","Cafrina","Arminda","Edu","Yolanda"]},
-{name:"Costa do Sol",table:15,category:"Primos do noivo",names:["Artur","Marcia","Yuler","Meredith","Joceline","Bonzo","Stefan","Edgar Ronaldo"]},
-{name:"Ferroviario",table:7,category:"Tios do noivo",names:["Franco","Judite","Manuel","Ceci","Aderito","Suzana","A. Ricardina","Elina","Hilario"]},
-{name:"Barcelona",table:10,category:"Tios do noivo",names:["Nazario","Nina","Elisabeth","Paulo","Teresa","Pedro","Cidalia"]},
-{name:"Real Madrid",table:11,category:"Tios do noivo",names:["Idalina","Bamusse","Antonio","Zeza","Rogerio","Angela","Otilia","T. Massalane"]},
-{name:"Chelsea",table:12,category:"Tios do noivo",names:["Gabriel","Nina","Natalia","Custodio","Henriqueta","Fatima Sousa","Estendis","Teresa"]},
-{name:"Mocambique",table:16,category:"Primos do noivo",names:["Andrisse","Mariamo","Vanessa","Helder","Midinho","Dalila","Arone Junior","Simba"]},
-{name:"Messi",table:17,category:"Primos do noivo",names:["Herlim","Chibuvo","Neyma","Joice","Flavinha","Ze","Candido","Ruth"]},
-{name:"Brasil",table:18,category:"Amigos dos noivos",names:["Joel Chiconisse","Aidinha","Eurico Simango","Mona","Joaquim","Rosa","Aicha","Socrates"]},
-{name:"Espanha",table:19,category:"Amigos dos noivos",names:["Luis","Laurinha","Sancho","Agira","Kina","Dinha","Dercio","Ivone","Lwazi"]},
-{name:"Portugal",table:20,category:"Adolescentes",names:["Naomi","Dito","Martinha B","Danny","Otavio","Yumina","Junior Matholo","Junior Midinho"]},
-{name:"França",table:21,category:"Adolescentes",names:["Kamala","Mafaldinha","Jenny","Betinha","Tete","Winil","Ryan","Michael","Lungani"]},
-{name:"Criancas",table:22,category:"Crianças",names:["Nazarito Binana","Kyara Binana","Kaynara","Kyano","Nikiwa"]}
+{name:"Heraldo · Taj Mahal",table:1,category:"Família Heraldo",names:[{name:"MUCOBORA E CARMINZE",party:2},{name:"AUGUSTO PAULINO E ESPOSA",party:2},{name:"BRASÃO MAZULA E ESPOSA",party:2},{name:"JOSÉ PRAYANKAH E ESPOSA",party:2},{name:"JOSÉ CARRILHO E ESPOSA",party:2}]},
+{name:"Heraldo · Panteão de Roma",table:4,category:"Família Heraldo",names:[{name:"PAULO FUMANE E ESPOSA",party:2},{name:"BEATRIZ BUCHILLI E ESPOSO",party:2},{name:"ELISA VIEIRA",party:1},{name:"LUCIA RIBEIRO",party:1},{name:"JOÃO MACARINGUE E ESPOSA",party:2},{name:"JÚLIO NUNES E ESPOSA",party:2}]},
+{name:"Heraldo · Torre Eiffel",table:17,category:"Família Heraldo",names:[{name:"EDUARDO ALEXANDRE E ESPOSA",party:2},{name:"ROGÉRIO UTHUI E ESPOSA",party:2},{name:"STELLA MENDONÇA E ESPOS0",party:2},{name:"DANILO NANLÁ E ESPOSA",party:2},{name:"GERALDO SOTOMANE E ESPOSA",party:2}]},
+{name:"Heraldo · Pirâmide de Gizé",table:19,category:"Família Heraldo",names:[{name:"RUI COSTA E ESPOSA",party:2},{name:"MIKE E ESPOSA",party:2},{name:"IVO E ESPOSA",party:2},{name:"IDÁLIO DJUVANE E ESPOSA",party:2},{name:"CÂNDIDA",party:2}]},
+{name:"Heraldo · Hagia Sophia",table:2,category:"Família Heraldo",names:[{name:"ELVINO E ELVIRA",party:2},{name:"ORLANDO COSSA E ESPOSA",party:2},{name:"ANTÓNO MBIZA",party:2},{name:"LUISA DAVIDE",party:2},{name:"ENSA ESTEVAM",party:2}]},
+{name:"Heraldo · Villa Savoye",table:16,category:"Família Heraldo",names:[{name:"JOAO MUCOBORA",party:1},{name:"BELINHA",party:1},{name:"AUGUSTO E ESPOSA",party:2},{name:"JUNIOR ALAFO E NAMORADA",party:2},{name:"JERTRUDES CHAUQUE",party:1},{name:"RICARDINA MABUTANA",party:1},{name:"MARINELA",party:1}]},
+{name:"Heraldo · Coliseu de Roma",table:18,category:"Família Heraldo",names:[{name:"LITO E GLENDA",party:2},{name:"ALEX E MIDINHA",party:2},{name:"MUNDINHO E ROSA",party:2},{name:"IVAN E TINA",party:2},{name:"MIMI E ESPOSO",party:2}]},
+{name:"Heraldo · Catedral de Notre-Dame",table:5,category:"Família Heraldo",names:[{name:"DERCIO E MICAELA",party:2},{name:"EUSÉBIO E TERESA",party:2},{name:"ALDA",party:2},{name:"JOAQUÍM VERISSIMO E ESPOSA",party:2},{name:"LUÍS BUCHIR E ESPOSA",party:2}]},
+{name:"Heraldo · Basílica de São Pedro",table:20,category:"Família Heraldo",names:[{name:"EMANUEL E LIBANIA",party:2},{name:"FREDE E CARLA",party:2},{name:"MARIO E FERNANDA",party:2},{name:"RICK E ANASTACIA",party:2},{name:"WANDA",party:1},{name:"NORTON",party:1}]},
+{name:"Heraldo · Sagrada Família",table:9,category:"Família Heraldo",names:[{name:"ALEX E ESPERANCA",party:2},{name:"NELSON MAUNZE E AMELIA",party:2},{name:"LAURA E ESPOSO",party:2},{name:"DINIS E ANGELA",party:2},{name:"ALY SICOLA",party:2}]},
+{name:"Heraldo · Pavilhão de Barcelona",table:3,category:"Família Heraldo",names:[{name:"DJIMO E JULINHA",party:2},{name:"REGINA VAHIA",party:2},{name:"STELA E NAZIR",party:2},{name:"FINA E CAULA",party:2},{name:"MAX E FAUZIA",party:2}]},
+{name:"Heraldo · Empire State Building",table:14,category:"Família Heraldo",names:[{name:"WAR",party:1},{name:"NLAKHANO",party:1},{name:"LELO",party:1},{name:"EKOMO",party:1},{name:"MUAK",party:1},{name:"KERANI",party:1},{name:"JOB",party:1},{name:"CAIO",party:1},{name:"JONIL",party:1},{name:"DINNY",party:1}]},
+{name:"Heraldo · Fallingwater",table:23,category:"Família Heraldo",names:[{name:"LIBANIA",party:1},{name:"VICTORIA",party:1},{name:"NELL",party:1},{name:"DILZA",party:1},{name:"LUCK",party:1},{name:"OVUWA",party:1},{name:"KIANO",party:1},{name:"GABY",party:1},{name:"JEMIMA",party:1},{name:"JUNIOR",party:1}]},
+{name:"Elina/Heraldo · Viaduto de Millau",table:13,category:"Família Elina/Heraldo",names:[{name:"ELINA SITÓE",party:1},{name:"TELMA",party:1},{name:"JOANA SITÓE",party:1},{name:"BELINHO (ESPOSO)",party:1},{name:"ROBERTO",party:1},{name:"YASMIN",party:1},{name:"ALBERTO",party:1},{name:"JEREMIAS",party:1},{name:"ESMERALDA",party:1},{name:"JORGITO",party:1}]},
+{name:"Elina/Heraldo · Ponte de Brooklyn",table:7,category:"Família Elina/Heraldo",names:[{name:"MOISÉS SITÓE",party:1},{name:"ISABEL (ESPOSA)",party:1},{name:"MALINGA",party:1},{name:"ELINA",party:1},{name:"AUGUSTO",party:1},{name:"ESPOSA",party:1},{name:"MIOSÉS",party:1},{name:"ESPOSA",party:1},{name:"JOEL",party:1},{name:"ESPOSA",party:1}]},
+{name:"Elina/Heraldo · Torre de Pisa",table:10,category:"Família Elina/Heraldo",names:[{name:"VASCO",party:1},{name:"CAROLINA (ESPOSA)",party:1},{name:"ANA",party:1},{name:"MARTA",party:1},{name:"ETEL",party:1},{name:"JOANA",party:1},{name:"JOANINHA",party:1},{name:"POMEIZIL",party:1},{name:"CAROLINA",party:1},{name:"VANINHA",party:1}]},
+{name:"Carla · Partenon de Atenas",table:12,category:"Família Carla",names:[{name:"LUÍS FABIÃO MATE",party:1},{name:"GUILHERMINA ANTÓNIA GUIHOLE",party:1},{name:"SILVANO CHICANE",party:1},{name:"ESPOSA",party:1},{name:"VOVO EVARISTO",party:1},{name:"VOVO REGINA",party:1},{name:"LOPES LHUMAIO",party:1},{name:"ESPOSA",party:1},{name:"TIO SANTOS",party:1},{name:"ESPOSA",party:1}]},
+{name:"Carla · Arco do Triunfo",table:15,category:"Família Carla",names:[{name:"SANIA MATE",party:1},{name:"PAULO IVO",party:1},{name:"CARLOS",party:1},{name:"ESPOSA",party:1},{name:"RUI",party:1},{name:"ESPOSA",party:1},{name:"UBALDINA",party:1},{name:"ESPOSO",party:1},{name:"CREMILDO",party:1},{name:"ESPOSA",party:1}]},
+{name:"Carla · Museu Guggenheim",table:6,category:"Família Carla",names:[{name:"YULA MATE",party:1},{name:"MAURO MATE",party:1},{name:"JOÃO",party:1},{name:"ESPOSA",party:1},{name:"JÚLIO COSSA",party:1},{name:"ESPOSA",party:1},{name:"TININHA",party:1},{name:"ESPOSO",party:1},{name:"EDUARDO",party:1},{name:"ESPOSA",party:1}]},
+{name:"Carla · Casa Dançante",table:8,category:"Família Carla",names:[{name:"HELENA",party:1},{name:"ESPOSO",party:1},{name:"JANETA",party:1},{name:"ESPOSO",party:1},{name:"TIA PERCINA",party:1},{name:"TIA ALBERTINA",party:1},{name:"MANUEL MACAMO",party:1},{name:"ESPOSA",party:1},{name:"CHADREQUE",party:1},{name:"ESPOSA",party:1}]},
+{name:"Carla · Centro Pompidou",table:21,category:"Família Carla",names:[{name:"TEODORA",party:1},{name:"ESPOSO",party:1},{name:"ARLINDO (PAPAITO)",party:1},{name:"ESPOSA",party:1},{name:"HORTÊNCIA",party:1},{name:"CLAUDIA",party:1},{name:"ACOMPANHANTE",party:1},{name:"TELMA ALMOÇO",party:1},{name:"SHEILA",party:1}]},
+{name:"Carla · Burj Khalifa",table:22,category:"Família Carla",names:[{name:"EDITE",party:1},{name:"JULIO",party:1},{name:"AIRINE",party:1},{name:"CLÉRCIO",party:1},{name:"EMILIA HALAR",party:1},{name:"EDSON",party:1},{name:"YARA FERREIRA",party:1},{name:"FINA",party:1},{name:"YARA FAELA",party:1},{name:"VÂNIA",party:1}]},
+{name:"Carla/Heraldo · Ópera de Sydney",table:11,category:"Família Carla/Heraldo",names:[{name:"EUFRASIO",party:1},{name:"ESPOSA",party:1},{name:"JIBRAIL",party:1},{name:"ESPOSA",party:1},{name:"PEDRO HALAR JR.",party:1},{name:"LUMINA BAPTISTA",party:1},{name:"OTTO MENETE",party:1},{name:"JUNIOR COSSA",party:1},{name:"ESPOSA",party:1}]}
 ];
 
-const KEY='sonare_convidados_2026_v3';
+const KEY='carla_heraldo_convidados_v1';
 let guests=[];
 let arrivalLog=[];
 let activeTable=null;
@@ -507,59 +517,96 @@ updatePins();
 function updatePins(){
 document.querySelectorAll('.pin').forEach(pin=>{
 let n=Number(pin.id.replace('mesa',''));
-let table=TABLES_CONFIG.find(t=>t.number===n);
-let list=tableGuests(n);
-let count=list.reduce((s,g)=>s+g.arrived,0);
+let count=tableStats(n).arrived;
+
 let badge=pin.querySelector('.pin-presence-badge');
 if(!badge){
 badge=document.createElement('span');
 badge.className='pin-presence-badge';
 pin.appendChild(badge);
 }
+
 badge.textContent=count;
 badge.classList.toggle('visible',count>0);
-pin.classList.toggle('priority',!!table?.priority);
-pin.title='Mesa '+n+(table?.priority?' — MESA PRIORITÁRIA':'')+': '+count+' presente(s)';
+pin.title='Mesa '+n+': '+count+' presente(s)';
 });
 }
 
+
+/* CARTÕES DAS MESAS */
 function tableCard(t){
 let s=tableStats(t.number);
 let pct=s.party?Math.round(s.arrived/s.party*100):0;
 let complete=s.arrived===s.party;
+
 return `
-<article class="table-card ${t.priority?'priority':''}">
+<article class="table-card">
 <div class="table-head">
 <strong>Mesa ${String(t.number).padStart(2,'0')}</strong>
-<span class="pill ${complete?'done':''}">${complete?'COMPLETA':'A ENCHER'}</span>
+<span class="pill ${complete?'done':''}">
+${complete?'COMPLETA':'A ENCHER'}
+</span>
 </div>
-${t.priority?'<div class="priority-label">★ MESA PRIORITÁRIA</div>':''}
-<div style="font-size:12px;color:var(--muted);margin-top:8px">${t.label}</div>
-<div class="occupancy">${s.arrived}<small> / ${s.party}</small></div>
-<div class="bar"><i style="width:${pct}%"></i></div>
-<div class="dots">${Array.from({length:Math.min(s.party,24)},(_,i)=>`<i class="dot ${i<s.arrived?'on':''}"></i>`).join('')}</div>
+
+<div style="font-size:12px;color:var(--muted);margin-top:8px">
+${t.label}
+</div>
+
+<div class="occupancy">
+${s.arrived}<small> / ${s.party}</small>
+</div>
+
+<div class="bar">
+<i style="width:${pct}%"></i>
+</div>
+
+<div class="dots">
+${Array.from({length:Math.min(s.party,24)},(_,i)=>
+`<i class="dot ${i<s.arrived?'on':''}"></i>`
+).join('')}
+</div>
+
 <div class="table-foot">
 <span>Faltam <b style="color:var(--gold)">${s.party-s.arrived}</b></span>
-<span>${Math.max(t.capacity,s.party)} lugares</span>
+<span>${t.capacity} lugares</span>
 </div>
-<button class="btn dark" style="width:100%;margin-top:13px" onclick="openTable(${t.number})">Gerir mesa →</button>
+
+<button class="btn dark" style="width:100%;margin-top:13px"
+onclick="openTable(${t.number})">
+Gerir mesa →
+</button>
 </article>`;
 }
 
 function renderTables(){
-let query=norm($('tableSearch').value);
-let html=[...TABLES_CONFIG]
-.sort((a,b)=>Number(b.priority)-Number(a.priority)||a.number-b.number)
-.map(t=>{
-let s=tableStats(t.number);
-if(!s.list.length)return '';
-if(currentFilter==='pending'&&s.arrived===s.party)return '';
-if(currentFilter==='done'&&s.arrived!==s.party)return '';
-let searchText=norm('Mesa '+t.number+' '+String(t.number).padStart(2,'0')+' '+t.label);
-if(query&&!searchText.includes(query))return '';
-return tableCard(t);
-}).join('');
-$('tablesGrid').innerHTML=html||'<div class="empty">Nenhuma mesa encontrada.</div>';
+
+const query=norm($('tableSearch').value);
+
+const filtered=TABLES_CONFIG.filter(t=>{
+
+const s=tableStats(t.number);
+
+const searchText=norm(
+'Mesa '+t.number+' '+
+String(t.number).padStart(2,'0')+' '+
+t.label
+);
+
+const matchesSearch=!query||searchText.includes(query);
+
+const matchesFilter=
+currentFilter==='all'||
+(currentFilter==='pending'&&s.arrived<s.party)||
+(currentFilter==='done'&&s.arrived===s.party);
+
+return matchesSearch&&matchesFilter&&s.list.length>0;
+});
+
+$('tableResults').textContent=filtered.length+' mesas encontradas';
+
+$('tablesGrid').innerHTML=filtered.length
+?filtered.map(tableCard).join('')
+:'<div class="empty">Nenhuma mesa encontrada. Verifica o número ou o nome da mesa.</div>';
 }
 
 function esc(s){
@@ -766,7 +813,7 @@ document.querySelectorAll('.pin').forEach(pin=>pin.classList.remove('route-targe
 $('routeNotice').classList.remove('visible');
 $('routeNotice').textContent='';
 refresh();
-alert("O sistema SONARE foi restaurado com sucesso!");
+alert("O sistema ACJ foi restaurado com sucesso!");
 }
 
 initData();
