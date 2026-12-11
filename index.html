@@ -374,37 +374,155 @@ let activeView='planta';
 function norm(s){
 return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 }
-
 function aplicarDadosSalvos(saved){
-    guests = [];
-    arrivalLog = [];
-    let cursor = 0;
-
-    GUEST_GROUPS.forEach(group => {
-        group.names.forEach(name => {
-            guests.push({
-                id: cursor++,
-                name: name,
-                table: group.table,
-                category: group.category,
-                group: group.name,
-                party: 1,
-                arrived: 0
+    if (saved && Array.isArray(saved.guests) && saved.guests.length > 0) {
+        guests = saved.guests.map(function(g, idx){
+            let p = Math.max(1, Number(g.party) || 1);
+            return {
+                id: g.id ?? idx,
+                name: String(g.name || ''),
+                table: Number(g.table) || 1,
+                category: g.category || 'Convidado',
+                group: g.group || 'Geral',
+                party: p,
+                arrived: Math.min(p, Math.max(0, Number(g.arrived) || 0))
+            };
+        });
+        arrivalLog = Array.isArray(saved.log) ? saved.log : [];
+    } else {
+        guests = [];
+        arrivalLog = [];
+        let cursor = 0;
+        GUEST_GROUPS.forEach(function(group){
+            group.names.forEach(function(item){
+                let nome = typeof item === 'object' ? item.name : item;
+                let qtd = Math.max(1, typeof item === 'object' ? (Number(item.party) || 1) : 1);
+                guests.push({
+                    id: cursor++,
+                    name: String(nome || ''),
+                    table: group.table,
+                    category: group.category,
+                    group: group.name,
+                    party: qtd,
+                    arrived: 0
+                });
             });
         });
+    }
+
+    TABLES_CONFIG.forEach(function(t){
+        let total = guests
+            .filter(function(g){ return g.table === t.number; })
+            .reduce(function(s, g){ return s + g.party; }, 0);
+        if (total > t.capacity) t.capacity = total;
     });
+}
 
-let complete=guests.filter(g=>g.arrived>=g.party).length;
-$('completeInvites').textContent=complete+'/'+guests.length;
+function initData(){
+    let localSaved = null;
+    try { localSaved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) {}
+    aplicarDadosSalvos(localSaved);
+    sincronizarComNuvem();
+}
 
-let completed=TABLES_CONFIG.filter(t=>{
-let s=tableStats(t.number);
-return s.list.length>0&&s.arrived===s.party;
-}).length;
+async function sincronizarComNuvem(){
+    if (gravandoNoBanco) return;
+    try {
+        const res = await fetch(JSONBIN_URL + '/latest', {
+            headers: { 'X-Master-Key': JSONBIN_KEY },
+            cache: 'no-store'
+        });
+        if (!res.ok) return;
+        const json = await res.json();
+        const dbSaved = json.record;
 
-let occupied=TABLES_CONFIG.filter(t=>tableGuests(t.number).length>0).length;
-$('completeTables').textContent=completed+'/'+occupied;
-updatePins();
+        if (dbSaved && Array.isArray(dbSaved.guests) && dbSaved.guests.length > 0) {
+            const estadoAtual = JSON.stringify({ guests, log: arrivalLog });
+            const estadoNovo  = JSON.stringify({ guests: dbSaved.guests, log: dbSaved.log || [] });
+
+            if (estadoAtual !== estadoNovo) {
+                localStorage.setItem(KEY, estadoNovo);
+                aplicarDadosSalvos(dbSaved);
+                metrics();
+                renderTables();
+                renderGuests();
+                renderArrivals();
+                if (activeTable !== null) renderModal();
+            }
+        } else if (guests.length > 0) {
+            save();
+        }
+    } catch (e) {
+        console.warn('A aguardar ligação à nuvem...', e);
+    }
+}
+
+function save(){
+    const payloadObj = {
+        senha_sistema: 'ACJ2026',
+        guests: guests,
+        log: arrivalLog
+    };
+    const payloadLocal = JSON.stringify({ guests, log: arrivalLog });
+    try { localStorage.setItem(KEY, payloadLocal); } catch(e) {}
+
+    gravandoNoBanco = true;
+    fetch(JSONBIN_URL, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-Master-Key': JSONBIN_KEY
+        },
+        body: JSON.stringify(payloadObj)
+    })
+    .catch(err => console.error('Erro ao gravar no JSONBin:', err))
+    .finally(() => { gravandoNoBanco = false; });
+}
+
+setInterval(sincronizarComNuvem, 5000);
+
+function tableGuests(n){
+    return guests.filter(function(g){ return g.table === n; });
+}
+
+function tableStats(n){
+    let a = tableGuests(n);
+    return {
+        list: a,
+        party: a.reduce(function(s, g){ return s + g.party; }, 0),
+        arrived: a.reduce(function(s, g){ return s + g.arrived; }, 0),
+        complete: a.filter(function(g){ return g.arrived >= g.party; }).length
+    };
+}
+
+function totalParty(){
+    return guests.reduce(function(s, g){ return s + g.party; }, 0);
+}
+
+function totalArrived(){
+    return guests.reduce(function(s, g){ return s + g.arrived; }, 0);
+}
+
+function metrics(){
+    let total = totalParty();
+    let arr = totalArrived();
+    let missing = total - arr;
+    $('percent').textContent = (total ? Math.round(arr / total * 100) : 0) + '%';
+    $('arrivedTotal').textContent = arr;
+    $('totalPeople').textContent = total;
+    $('missingTotal').textContent = missing;
+
+    let complete = guests.filter(g => g.arrived >= g.party).length;
+    $('completeInvites').textContent = complete + '/' + guests.length;
+
+    let completed = TABLES_CONFIG.filter(t => {
+        let s = tableStats(t.number);
+        return s.list.length > 0 && s.arrived === s.party;
+    }).length;
+
+    let occupied = TABLES_CONFIG.filter(t => tableGuests(t.number).length > 0).length;
+    $('completeTables').textContent = completed + '/' + occupied;
+    updatePins();
 }
 
 function updatePins(){
